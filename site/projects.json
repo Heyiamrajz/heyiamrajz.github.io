@@ -1,0 +1,50 @@
+[
+  {
+    "name": "paperwork-packet",
+    "title": "Paperwork Packet",
+    "category": "Utilities",
+    "icon": "PDF",
+    "description": "Merge, convert and edit PDFs in your browser.",
+    "url": "https://heyiamrajz.github.io/paperwork-packet/"
+  },
+  {
+    "name": "suomi-path",
+    "title": "Suomi Path",
+    "category": "Learning",
+    "icon": "FI",
+    "description": "Learn Finnish with lessons and practice exercises.",
+    "url": "https://heyiamrajz.github.io/suomi-path/"
+  },
+  {
+    "name": "Aroma-Catering",
+    "title": "Aroma Catering",
+    "category": "Websites",
+    "icon": "AC",
+    "description": "Nepali and Indian catering in Uusimaa.",
+    "url": "https://heyiamrajz.github.io/Aroma-Catering/"
+  },
+  {
+    "name": "EcoDrift-Website",
+    "title": "EcoDrift",
+    "category": "Websites",
+    "icon": "ED",
+    "description": "Explore a smart washing machine concept.",
+    "url": "https://heyiamrajz.github.io/EcoDrift-Website/"
+  },
+  {
+    "name": "Personal_Website",
+    "title": "Rajesh Dhakal Portfolio",
+    "category": "Websites",
+    "icon": "RD",
+    "description": "Portfolio and personal projects.",
+    "url": "https://heyiamrajz.github.io/Personal_Website/"
+  },
+  {
+    "name": "Tracker",
+    "title": "Production Counter",
+    "category": "Tools",
+    "icon": "TR",
+    "description": "Track and edit salmon production counts.",
+    "url": "https://heyiamrajz.github.io/Tracker/"
+  }
+]
