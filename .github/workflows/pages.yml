@@ -24,6 +24,7 @@ jobs:
         run: |
           mkdir -p dist
           cp -- site/index.html site/app.js site/style.css site/projects.json dist/
+          sed -i "s/__PAGES_SHA__/$GITHUB_SHA/g" dist/index.html
       - name: Upload the website
         uses: actions/upload-pages-artifact@v4
         with:

@@ -37,7 +37,10 @@ function render() {
   }));
 }
 
-fetch('./projects.json').then(response => {
+const manifestUrl = new URL('./projects.json', document.baseURI);
+const revision = new URL(document.currentScript.src).searchParams.get('rev');
+if (revision) manifestUrl.searchParams.set('rev', revision);
+fetch(manifestUrl).then(response => {
   if (!response.ok) throw new Error('Project directory unavailable');
   return response.json();
 }).then(data => {
