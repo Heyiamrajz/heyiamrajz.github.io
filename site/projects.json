@@ -5,7 +5,8 @@
     "category": "Utilities",
     "icon": "PDF",
     "description": "Merge, convert and edit PDFs in your browser.",
-    "url": "https://heyiamrajz.github.io/paperwork-packet/"
+    "url": "https://heyiamrajz.github.io/paperwork-packet/",
+    "group": "featured"
   },
   {
     "name": "suomi-path",
@@ -13,47 +14,8 @@
     "category": "Learning",
     "icon": "FI",
     "description": "Learn Finnish with lessons and practice exercises.",
-    "url": "https://heyiamrajz.github.io/suomi-path/"
-  },
-  {
-    "name": "Aroma-Catering",
-    "title": "Aroma Catering",
-    "category": "Websites",
-    "icon": "AC",
-    "description": "Nepali and Indian catering in Uusimaa.",
-    "url": "https://heyiamrajz.github.io/Aroma-Catering/"
-  },
-  {
-    "name": "EcoDrift-Website",
-    "title": "EcoDrift",
-    "category": "Websites",
-    "icon": "ED",
-    "description": "Explore a smart washing machine concept.",
-    "url": "https://heyiamrajz.github.io/EcoDrift-Website/"
-  },
-  {
-    "name": "Personal_Website",
-    "title": "Rajesh Dhakal Portfolio",
-    "category": "Websites",
-    "icon": "RD",
-    "description": "Portfolio and personal projects.",
-    "url": "https://heyiamrajz.github.io/Personal_Website/"
-  },
-  {
-    "name": "Tracker",
-    "title": "Production Counter",
-    "category": "Tools",
-    "icon": "TR",
-    "description": "Track and edit salmon production counts.",
-    "url": "https://heyiamrajz.github.io/Tracker/"
-  },
-  {
-    "name": "browser-remote-play",
-    "title": "Browser Remote Play",
-    "category": "Utilities",
-    "icon": "RP",
-    "description": "Share a screen from one browser to another over a local network.",
-    "url": "https://heyiamrajz.github.io/browser-remote-play/"
+    "url": "https://heyiamrajz.github.io/suomi-path/",
+    "group": "featured"
   },
   {
     "name": "cafe-recipe-costing",
@@ -61,15 +23,44 @@
     "category": "Tools",
     "icon": "€",
     "description": "Calculate recipe and per-serving costs.",
-    "url": "https://heyiamrajz.github.io/cafe-recipe-costing/"
+    "url": "https://heyiamrajz.github.io/cafe-recipe-costing/",
+    "group": "featured"
   },
   {
-    "name": "ebike-parts-finder",
-    "title": "E-bike Parts Finder",
+    "name": "Tracker",
+    "title": "Production Counter",
     "category": "Tools",
-    "icon": "EB",
-    "description": "Look up manufacturer-listed e-bike parts.",
-    "url": "https://heyiamrajz.github.io/ebike-parts-finder/"
+    "icon": "TR",
+    "description": "Track and edit salmon production counts.",
+    "url": "https://heyiamrajz.github.io/Tracker/",
+    "group": "featured"
+  },
+  {
+    "name": "Aroma-Catering",
+    "title": "Aroma Catering",
+    "category": "Websites",
+    "icon": "AC",
+    "description": "Nepali and Indian catering in Uusimaa.",
+    "url": "https://heyiamrajz.github.io/Aroma-Catering/",
+    "group": "project"
+  },
+  {
+    "name": "EcoDrift-Website",
+    "title": "EcoDrift",
+    "category": "Websites",
+    "icon": "ED",
+    "description": "Explore a smart washing machine concept.",
+    "url": "https://heyiamrajz.github.io/EcoDrift-Website/",
+    "group": "project"
+  },
+  {
+    "name": "Personal_Website",
+    "title": "Rajesh Dhakal Portfolio",
+    "category": "Websites",
+    "icon": "RD",
+    "description": "Portfolio and personal projects.",
+    "url": "https://heyiamrajz.github.io/Personal_Website/",
+    "group": "project"
   },
   {
     "name": "epub-wordbook",
@@ -77,31 +68,8 @@
     "category": "Learning",
     "icon": "EP",
     "description": "Read an EPUB and save vocabulary as you go.",
-    "url": "https://heyiamrajz.github.io/epub-wordbook/"
-  },
-  {
-    "name": "finland-furniture-prices",
-    "title": "Delivered Furniture Prices",
-    "category": "Tools",
-    "icon": "€",
-    "description": "Compare complete bed packages by delivered price.",
-    "url": "https://heyiamrajz.github.io/finland-furniture-prices/"
-  },
-  {
-    "name": "hotel_reservation_system",
-    "title": "Hotel Reservations",
-    "category": "Tools",
-    "icon": "HR",
-    "description": "Try a browser demo of the hotel booking workflow.",
-    "url": "https://heyiamrajz.github.io/hotel_reservation_system/"
-  },
-  {
-    "name": "personal-music-player",
-    "title": "Personal Music Player",
-    "category": "Utilities",
-    "icon": "AU",
-    "description": "Play and shuffle audio files from your device.",
-    "url": "https://heyiamrajz.github.io/personal-music-player/"
+    "url": "https://heyiamrajz.github.io/epub-wordbook/",
+    "group": "project"
   },
   {
     "name": "photo-takeout-organizer",
@@ -109,7 +77,8 @@
     "category": "Utilities",
     "icon": "PH",
     "description": "Find duplicate photos and recover capture dates from Takeout.",
-    "url": "https://heyiamrajz.github.io/photo-takeout-organizer/"
+    "url": "https://heyiamrajz.github.io/photo-takeout-organizer/",
+    "group": "project"
   },
   {
     "name": "private-chat-archive",
@@ -117,7 +86,8 @@
     "category": "Utilities",
     "icon": "CH",
     "description": "Search and print a WhatsApp text export locally.",
-    "url": "https://heyiamrajz.github.io/private-chat-archive/"
+    "url": "https://heyiamrajz.github.io/private-chat-archive/",
+    "group": "project"
   },
   {
     "name": "product-image-studio",
@@ -125,7 +95,8 @@
     "category": "Utilities",
     "icon": "IM",
     "description": "Create listing images in common sizes.",
-    "url": "https://heyiamrajz.github.io/product-image-studio/"
+    "url": "https://heyiamrajz.github.io/product-image-studio/",
+    "group": "project"
   },
   {
     "name": "QRCodeGenerator",
@@ -133,6 +104,52 @@
     "category": "Utilities",
     "icon": "QR",
     "description": "Create a downloadable QR code from text or a link.",
-    "url": "https://heyiamrajz.github.io/QRCodeGenerator/"
+    "url": "https://heyiamrajz.github.io/QRCodeGenerator/",
+    "group": "project"
+  },
+  {
+    "name": "browser-remote-play",
+    "title": "Browser Remote Play",
+    "category": "Utilities",
+    "icon": "RP",
+    "description": "Share a screen from one browser to another over a local network.",
+    "url": "https://heyiamrajz.github.io/browser-remote-play/",
+    "group": "prototype"
+  },
+  {
+    "name": "finland-furniture-prices",
+    "title": "Delivered Furniture Prices",
+    "category": "Tools",
+    "icon": "€",
+    "description": "Compare complete bed packages by delivered price.",
+    "url": "https://heyiamrajz.github.io/finland-furniture-prices/",
+    "group": "prototype"
+  },
+  {
+    "name": "ebike-parts-finder",
+    "title": "E-bike Parts Finder",
+    "category": "Tools",
+    "icon": "EB",
+    "description": "Look up manufacturer-listed e-bike parts.",
+    "url": "https://heyiamrajz.github.io/ebike-parts-finder/",
+    "group": "prototype"
+  },
+  {
+    "name": "personal-music-player",
+    "title": "Personal Music Player",
+    "category": "Utilities",
+    "icon": "AU",
+    "description": "Play and shuffle audio files from your device.",
+    "url": "https://heyiamrajz.github.io/personal-music-player/",
+    "group": "prototype"
+  },
+  {
+    "name": "hotel_reservation_system",
+    "title": "Hotel Reservations",
+    "category": "Tools",
+    "icon": "HR",
+    "description": "Try a browser demo of the hotel booking workflow.",
+    "url": "https://heyiamrajz.github.io/hotel_reservation_system/",
+    "group": "prototype"
   }
 ]

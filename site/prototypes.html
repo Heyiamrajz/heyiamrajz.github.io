@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Early project demos by Rajesh Dhakal.">
+<title>Prototypes · Project Hub</title>
+<link rel="stylesheet" href="style.css?rev=__PAGES_SHA__">
+<header class="bar">
+  <div class="container top">
+    <a href="./" class="brand"><span aria-hidden="true">◫</span> Project Hub</a>
+    <a class="account" href="./">Back to projects</a>
+  </div>
+</header>
+<main class="container">
+  <section class="hero prototype-hero">
+    <div class="hero-content"><h1>Prototypes</h1><p class="lead">Early demos you can open and try.</p></div>
+  </section>
+  <section class="library" aria-labelledby="projects-title">
+    <div class="section-head">
+      <div><h2 id="projects-title">Browse prototypes</h2><output id="count" aria-live="polite"></output></div>
+      <label><span class="assistive">Search prototypes</span><input id="filter" type="search" placeholder="Search projects…" autocomplete="off"></label>
+    </div>
+    <div class="filters" id="filters" aria-label="Filter by project type"></div>
+    <p id="loading" role="status">Loading projects…</p>
+    <div class="cards" id="projects" data-group="prototype"></div>
+  </section>
+</main>
+<footer class="container footer"><a href="./">Back to Project Hub</a></footer>
+<script src="app.js?rev=__PAGES_SHA__" defer></script>

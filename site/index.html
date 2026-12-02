@@ -4,22 +4,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Launch the GitHub Pages projects published by Rajesh Dhakal.">
 <title>Project Hub · Rajesh Dhakal</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?rev=__PAGES_SHA__">
 <header class="bar">
   <div class="container top">
     <a href="./" class="brand"><span aria-hidden="true">◫</span> Project Hub</a>
-    <a class="account" href="https://github.com/Heyiamrajz">GitHub profile</a>
+    <nav class="top-links" aria-label="Site navigation">
+      <a class="account" href="prototypes.html">Prototypes</a>
+      <a class="account" href="https://github.com/Heyiamrajz">GitHub profile</a>
+    </nav>
   </div>
 </header>
 <main class="container">
   <section class="hero">
-    <div class="hero-content"><p>Rajesh Dhakal</p><h1>One place for<br>every live project.</h1><p class="lead">Open any project to go directly to its GitHub Pages site.</p></div>
+    <div class="hero-content"><p>Rajesh Dhakal</p><h1>Project Hub</h1><p class="lead">Tools and websites for work, learning, and everyday tasks.</p></div>
     <div class="illustration" aria-hidden="true"><div class="sheet sheet-one"></div><div class="sheet sheet-two"></div><div class="sheet sheet-three"><i></i><i></i><i></i></div><span>◫</span></div>
+  </section>
+  <section class="featured" aria-labelledby="featured-title">
+    <h2 id="featured-title">Featured projects</h2>
+    <div class="cards featured-cards" id="featured"></div>
   </section>
   <section class="library" aria-labelledby="projects-title">
     <div class="section-head">
-      <div><h2 id="projects-title">Projects</h2><output id="count" aria-live="polite"></output></div>
-      <label><span class="assistive">Search projects</span><input id="filter" type="search" placeholder="Search projects…" autocomplete="off"></label>
+      <div><h2 id="projects-title">More projects</h2><output id="count" aria-live="polite"></output></div>
+      <label><span class="assistive">Search more projects</span><input id="filter" type="search" placeholder="Search projects…" autocomplete="off"></label>
     </div>
     <div class="filters" id="filters" aria-label="Filter by project type"></div>
     <p id="loading" role="status">Loading projects…</p>
