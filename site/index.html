@@ -1,37 +1,749 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Launch the GitHub Pages projects published by Rajesh Dhakal.">
-<title>Project Hub · Rajesh Dhakal</title>
-<link rel="stylesheet" href="style.css?rev=__PAGES_SHA__">
-<header class="bar">
-  <div class="container top">
-    <a href="./" class="brand"><span aria-hidden="true">◫</span> Project Hub</a>
-    <nav class="top-links" aria-label="Site navigation">
-      <a class="account" href="prototypes.html">Prototypes</a>
-      <a class="account" href="https://github.com/Heyiamrajz">GitHub profile</a>
-    </nav>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Rajesh Dhakal — hospitality, service design and practical software. Based in Espoo, Finland.">
+<link rel="icon" href="data:,">
+<title>Rajesh Dhakal — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#081410;
+  --pine:#0a2e24;
+  --pine-2:#0e3d30;
+  --paper:#edf2ec;
+  --paper-dim:#c9d6cb;
+  --lime:#c8f169;
+  --marigold:#ff8a2a;
+  --line:rgba(237,242,236,.16);
+  --line-dark:rgba(8,20,16,.16);
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Archivo",system-ui,sans-serif;
+  background:var(--ink);color:var(--paper);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,5vw,56px)}
+
+/* ---------- nav ---------- */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(8,20,16,.82);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;align-items:center;gap:10px;padding:8px 0}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--marigold);flex:none}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-links a{
+  text-decoration:none;font-size:14px;font-weight:600;color:var(--paper-dim);
+  padding:10px 14px;border-radius:999px;transition:color .2s,background .2s;white-space:nowrap;
+}
+.nav-links a:hover{color:var(--ink);background:var(--lime)}
+.nav-cta{border:1px solid var(--line);color:var(--paper)!important}
+@media(max-width:680px){.nav-links a:not(.nav-cta){display:none}}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 88% -10%,rgba(200,241,105,.16),transparent 60%),
+    radial-gradient(700px 500px at -10% 110%,rgba(255,138,42,.13),transparent 60%),
+    linear-gradient(160deg,var(--pine-2),var(--pine) 55%,var(--ink));
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:72px 72px;opacity:.35;
+  mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 100%);
+}
+.hero-in{position:relative;padding-top:clamp(56px,9vw,110px);padding-bottom:clamp(44px,6vw,72px)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.avail{
+  display:inline-flex;align-items:center;gap:9px;
+  font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.04em;
+  border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--paper-dim);
+  background:rgba(8,20,16,.35);
+}
+.avail .pulse{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(200,241,105,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(200,241,105,0)}100%{box-shadow:0 0 0 0 rgba(200,241,105,0)}}
+.badge-spin{width:118px;height:118px;flex:none;animation:spin 22s linear infinite}
+.badge-spin text{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.32em;fill:var(--paper-dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:680px){.badge-spin{display:none}}
+
+h1{
+  margin-top:34px;font-weight:900;line-height:.92;letter-spacing:-.03em;
+  font-size:clamp(58px,12.5vw,168px);font-stretch:112%;
+  text-transform:uppercase;
+}
+h1 .row2{display:block;color:transparent;-webkit-text-stroke:2px var(--paper)}
+h1 .row2 .fill{color:var(--lime);-webkit-text-stroke:0}
+.hero-sub{
+  margin-top:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:end;
+}
+.hero-sub p{font-size:clamp(18px,2.4vw,24px);line-height:1.45;color:var(--paper-dim);max-width:620px;font-weight:500}
+.hero-sub p strong{color:var(--paper)}
+.hero-sub p .hl{color:var(--marigold);font-weight:800}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15.5px;
+  padding:15px 26px;border-radius:999px;transition:transform .18s,background .18s,color .18s;min-height:52px;
+}
+.btn:hover{transform:translateY(-2px)}
+.btn-lime{background:var(--lime);color:var(--ink)}
+.btn-lime:hover{background:var(--marigold)}
+.btn-ghost{border:1.5px solid var(--line);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--lime);color:var(--lime)}
+@media(max-width:820px){
+  .hero-sub{grid-template-columns:1fr}
+  .hero-cta{justify-content:flex-start}
+}
+
+/* marquee */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(8,20,16,.4);position:relative}
+.marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.marquee span{
+  font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;
+  padding:15px 0;color:var(--paper-dim);white-space:nowrap;
+}
+.marquee b{color:var(--lime);font-weight:600;padding:0 22px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.stat{padding:30px clamp(16px,3vw,36px);border-left:1px solid var(--line)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat .num{font-size:clamp(34px,4.6vw,56px);font-weight:900;letter-spacing:-.03em;line-height:1}
+.stat .num em{font-style:normal;color:var(--marigold)}
+.stat .lbl{margin-top:9px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-dim);line-height:1.6}
+@media(max-width:820px){
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{border-top:1px solid var(--line)}
+  .stat:nth-child(-n+2){border-top:none}
+  .stat:nth-child(3){border-left:none;padding-left:0}
+}
+
+/* ---------- sections ---------- */
+section{padding:clamp(64px,9vw,116px) 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:clamp(34px,5vw,56px)}
+.sec-head h2{font-size:clamp(38px,6vw,72px);font-weight:900;letter-spacing:-.03em;line-height:1;text-transform:uppercase;font-stretch:110%}
+.sec-head h2 em{font-style:normal;color:var(--lime)}
+.sec-head .note{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-dim)}
+.light{background:var(--paper);color:var(--ink)}
+.light .sec-head h2 em{color:#1d7a4f}
+.light .sec-head .note{color:#5a6b5e}
+
+/* featured */
+.flagship{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:0;border:1px solid var(--line);
+  border-radius:28px;overflow:hidden;background:linear-gradient(150deg,var(--pine-2),var(--pine));
+  text-decoration:none;transition:border-color .25s,transform .25s;
+}
+.flagship:hover{border-color:rgba(200,241,105,.55);transform:translateY(-3px)}
+.flag-body{padding:clamp(28px,4.5vw,52px)}
+.tag{
+  display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  padding:7px 13px;border-radius:999px;background:rgba(200,241,105,.14);color:var(--lime);font-weight:600;
+}
+.tag.orange{background:rgba(255,138,42,.16);color:var(--marigold)}
+.flag-body h3{font-size:clamp(34px,4.6vw,56px);font-weight:900;letter-spacing:-.025em;line-height:1.02;margin:20px 0 16px}
+.flag-body p{color:var(--paper-dim);font-size:17px;line-height:1.6;max-width:520px}
+.flag-points{margin-top:26px;display:grid;gap:12px}
+.flag-points li{list-style:none;display:flex;gap:12px;align-items:flex-start;color:var(--paper);font-size:15.5px;font-weight:600;line-height:1.45}
+.flag-points li::before{content:"→";color:var(--marigold);font-weight:900;flex:none}
+.open-link{display:inline-flex;align-items:center;gap:8px;margin-top:32px;font-weight:800;font-size:16px;color:var(--lime)}
+.open-link .arr{transition:transform .2s}
+a:hover .open-link .arr,.open-link:hover .arr{transform:translate(3px,-3px)}
+.flag-visual{
+  position:relative;min-height:340px;padding:clamp(24px,4vw,44px);
+  background:
+    radial-gradient(420px 300px at 80% 10%,rgba(200,241,105,.22),transparent 65%),
+    linear-gradient(200deg,#124434,#08231b);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+}
+.phone{
+  width:min(270px,78%);background:#f4f8f2;color:#10231b;border-radius:30px;padding:24px 22px 26px;
+  box-shadow:0 34px 70px rgba(0,0,0,.45);transform:rotate(3deg);
+}
+.phone .app{font-weight:900;font-size:21px;color:#157347}
+.phone .sub{font-size:12.5px;color:#5a6b5e;margin:3px 0 18px}
+.lesson{border:1.5px solid #d7e4d8;border-radius:16px;padding:13px 15px;margin-bottom:11px;background:#fff}
+.lesson b{font-size:14.5px;display:block}
+.lesson span{font-size:12px;color:#6b7d6f}
+.lesson .bar{height:6px;border-radius:99px;background:#e3eee3;margin-top:10px;overflow:hidden}
+.lesson .bar i{display:block;height:100%;background:#1d9e63;border-radius:99px}
+.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip-row span{font-size:12px;font-weight:700;background:#e6f4e2;color:#157347;padding:6px 11px;border-radius:999px}
+.float-card{
+  position:absolute;background:var(--ink);border:1px solid var(--line);border-radius:16px;
+  padding:13px 17px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;box-shadow:0 20px 44px rgba(0,0,0,.4);
+}
+.float-card b{color:var(--lime);display:block;font-size:16px;font-family:"Archivo",sans-serif}
+.fc1{top:34px;left:26px;transform:rotate(-4deg)}
+.fc2{bottom:36px;right:26px;transform:rotate(3deg)}
+@media(max-width:900px){.flagship{grid-template-columns:1fr}.flag-visual{min-height:420px}}
+
+/* featured rows */
+.rows{margin-top:26px;border-top:1px solid var(--line)}
+.row{
+  display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;
+  padding:28px 10px;border-bottom:1px solid var(--line);text-decoration:none;
+  transition:background .2s,padding .2s;border-radius:6px;
+}
+.row:hover{background:rgba(200,241,105,.06);padding-left:22px}
+.row .idx{font-family:"IBM Plex Mono",monospace;color:var(--paper-dim);font-size:14px}
+.row h3{font-size:clamp(23px,3.4vw,36px);font-weight:850;letter-spacing:-.02em;line-height:1.1}
+.row h3 .cat{color:var(--marigold)}
+.row p{color:var(--paper-dim);margin-top:7px;font-size:15.5px;line-height:1.55;max-width:640px}
+.row .go{
+  width:54px;height:54px;border-radius:50%;border:1.5px solid var(--line);flex:none;
+  display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .2s;
+}
+.row:hover .go{background:var(--lime);color:var(--ink);border-color:var(--lime);transform:rotate(45deg)}
+@media(max-width:640px){
+  .row{grid-template-columns:1fr auto;gap:14px;padding:24px 4px}
+  .row .idx{display:none}
+  .row .go{width:46px;height:46px}
+}
+
+/* all projects */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:30px}
+.filters button{
+  font-family:inherit;font-weight:750;font-size:14.5px;cursor:pointer;min-height:44px;
+  padding:11px 20px;border-radius:999px;border:1.5px solid var(--line-dark);
+  background:transparent;color:var(--ink);transition:all .18s;
+}
+.filters button:hover{border-color:var(--ink)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--lime);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:1fr}}
+.card{
+  display:flex;flex-direction:column;gap:10px;text-decoration:none;background:#fff;
+  border:1.5px solid var(--line-dark);border-radius:var(--radius);padding:26px;
+  transition:transform .2s,box-shadow .2s,border-color .2s;min-height:196px;
+}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(8,20,16,.13);border-color:var(--ink)}
+.card .top{display:flex;justify-content:space-between;align-items:center}
+.card .icon{
+  width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;
+  font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px;background:#e6f4e2;color:#157347;
+}
+.card .icon.o{background:#ffe9d6;color:#b45309}
+.card .icon.p{background:#e9e4fb;color:#5b4bc4}
+.card .icon.b{background:#ddeafd;color:#2456a6}
+.card .kind{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a8a7d}
+.card h3{font-size:21px;font-weight:850;letter-spacing:-.015em}
+.card p{color:#4c5d50;font-size:14.5px;line-height:1.55;flex:1}
+.card .open{font-weight:800;font-size:14.5px;color:#157347}
+.card.hide{display:none}
+.grid-empty{display:none;padding:44px;text-align:center;color:#5a6b5e;font-weight:600;border:1.5px dashed var(--line-dark);border-radius:var(--radius)}
+.grid-empty.show{display:block}
+
+/* pillars */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.pillar{padding:clamp(28px,4vw,46px);border-left:1px solid var(--line);background:rgba(237,242,236,.02)}
+.pillar:first-child{border-left:none}
+.pillar .no{font-family:"IBM Plex Mono",monospace;color:var(--marigold);font-size:14px;font-weight:600}
+.pillar h3{font-size:clamp(24px,2.8vw,32px);font-weight:900;letter-spacing:-.02em;margin:16px 0 13px;line-height:1.12}
+.pillar p{color:var(--paper-dim);line-height:1.65;font-size:15.5px}
+.pillar ul{margin-top:20px;display:grid;gap:9px}
+.pillar li{list-style:none;font-size:14.5px;font-weight:650;display:flex;gap:10px}
+.pillar li::before{content:"✓";color:var(--lime);font-weight:900}
+@media(max-width:900px){
+  .pillars{grid-template-columns:1fr}
+  .pillar{border-left:none;border-top:1px solid var(--line)}
+  .pillar:first-child{border-top:none}
+}
+
+/* thesis */
+.thesis{
+  margin-top:26px;border-radius:28px;padding:clamp(30px,5vw,56px);position:relative;overflow:hidden;
+  background:linear-gradient(135deg,var(--marigold),#ff6a1a);color:#2a1400;
+}
+.thesis::after{
+  content:"2035";position:absolute;right:-14px;bottom:-52px;font-weight:900;font-size:clamp(130px,22vw,260px);
+  line-height:1;color:rgba(42,20,0,.13);letter-spacing:-.04em;pointer-events:none;
+}
+.thesis .tag{background:rgba(42,20,0,.16);color:#2a1400}
+.thesis h3{font-size:clamp(32px,5vw,58px);font-weight:900;letter-spacing:-.025em;line-height:1.04;margin:20px 0 16px;max-width:760px;position:relative;z-index:1}
+.thesis p{font-size:17px;line-height:1.6;max-width:640px;font-weight:600;position:relative;z-index:1}
+
+/* experience */
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,84px)}
+@media(max-width:900px){.exp{grid-template-columns:1fr}}
+.exp h3.col-title{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#157347;margin-bottom:8px}
+.job{padding:24px 0;border-bottom:1.5px solid var(--line-dark);display:grid;grid-template-columns:118px 1fr;gap:18px}
+.job:first-of-type{border-top:1.5px solid var(--line-dark)}
+.job .when{font-family:"IBM Plex Mono",monospace;font-size:13px;color:#5a6b5e;padding-top:4px;line-height:1.6}
+.job h4{font-size:20px;font-weight:850;letter-spacing:-.01em}
+.job .org{color:#157347;font-weight:750;font-size:14.5px;margin:3px 0 8px}
+.job p{color:#4c5d50;font-size:14.5px;line-height:1.6}
+@media(max-width:520px){.job{grid-template-columns:1fr;gap:6px}}
+.lang{padding:20px 0;border-bottom:1.5px solid var(--line-dark)}
+.lang:first-of-type{border-top:1.5px solid var(--line-dark)}
+.lang .l-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.lang b{font-size:18px;font-weight:850}
+.lang span{font-family:"IBM Plex Mono",monospace;font-size:12.5px;color:#5a6b5e}
+.lang .bar{height:8px;background:#dce6dc;border-radius:99px;margin-top:12px;overflow:hidden}
+.lang .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#157347,#35b36f)}
+.lang .bar i.hot{background:linear-gradient(90deg,#ff8a2a,#ffb02a)}
+.certs{display:flex;flex-wrap:wrap;gap:9px;margin-top:26px}
+.certs span{
+  font-size:13.5px;font-weight:750;padding:10px 16px;border-radius:999px;
+  border:1.5px solid var(--line-dark);background:#fff;
+}
+.skills-line{margin-top:26px;color:#4c5d50;line-height:1.75;font-size:15px}
+.skills-line b{color:var(--ink)}
+
+/* contact */
+.contact{text-align:left;position:relative;overflow:hidden}
+.contact h2{font-size:clamp(46px,9vw,118px);font-weight:900;letter-spacing:-.03em;line-height:.96;text-transform:uppercase;font-stretch:110%}
+.contact h2 .out{display:block;color:transparent;-webkit-text-stroke:2px var(--paper)}
+.contact h2 .lm{color:var(--lime)}
+.contact p{margin-top:26px;color:var(--paper-dim);font-size:18px;line-height:1.6;max-width:580px}
+.contact-links{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:48px}
+@media(max-width:900px){.contact-links{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.contact-links{grid-template-columns:1fr}}
+.c-link{
+  border:1px solid var(--line);border-radius:var(--radius);padding:24px;text-decoration:none;
+  transition:all .2s;background:rgba(237,242,236,.02);min-height:118px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;
+}
+.c-link:hover{border-color:var(--lime);background:rgba(200,241,105,.07);transform:translateY(-3px)}
+.c-link .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim)}
+.c-link .v{font-weight:850;font-size:18px;word-break:break-word}
+.c-link .v em{font-style:normal;color:var(--marigold)}
+
+footer{border-top:1px solid var(--line);padding:30px 0 40px}
+.foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--paper-dim);font-size:13.5px}
+.foot .mono{font-size:12px;letter-spacing:.06em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track,.badge-spin,.avail .pulse{animation:none}
+  .rv{opacity:1;transform:none;transition:none}
+  .btn:hover,.card:hover,.c-link:hover,.flagship:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#top"><span class="dot"></span>Rajesh&nbsp;Dhakal</a>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a class="nav-cta" href="#contact">Contact ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-in">
+    <div class="hero-top">
+      <span class="avail"><span class="pulse"></span>Espoo, Finland · Open to opportunities</span>
+      <svg class="badge-spin" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"></path></defs>
+        <text><textPath href="#circ">KATHMANDU → ESPOO · RAJESH DHAKAL · </textPath></text>
+        <text x="60" y="67" text-anchor="middle" style="font-size:20px;fill:var(--marigold);letter-spacing:0">✦</text>
+      </svg>
+    </div>
+
+    <h1>Rajesh<span class="row2">Dha<span class="fill">kal</span></span></h1>
+
+    <div class="hero-sub">
+      <p>I work where <strong>hospitality, service design and software</strong> meet — running real operations by day, studying at <strong>Laurea</strong>, and shipping <span class="hl">practical tools</span> people actually use.</p>
+      <div class="hero-cta">
+        <a class="btn btn-lime" href="#work">See the work ↓</a>
+        <a class="btn btn-ghost" href="https://github.com/Heyiamrajz" target="_blank" rel="noopener">GitHub ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="num"><span data-count="16">0</span></div><div class="lbl">Live sites &amp;<br>prototypes shipped</div></div>
+      <div class="stat"><div class="num"><span data-count="6">0</span><em>+</em></div><div class="lbl">Years in operations,<br>insurance &amp; admin</div></div>
+      <div class="stat"><div class="num">2</div><div class="lbl">Countries worked in —<br>Nepal &amp; Finland</div></div>
+      <div class="stat"><div class="num">A0<em>→</em>B2</div><div class="lbl">Finnish curriculum<br>built &amp; published</div></div>
+    </div>
   </div>
 </header>
-<main class="container">
-  <section class="hero">
-    <div class="hero-content"><p>Rajesh Dhakal</p><h1>Project Hub</h1><p class="lead">Tools and websites for work, learning, and everyday tasks.</p></div>
-    <div class="illustration" aria-hidden="true"><div class="sheet sheet-one"></div><div class="sheet sheet-two"></div><div class="sheet sheet-three"><i></i><i></i><i></i></div><span>◫</span></div>
-  </section>
-  <section class="featured" aria-labelledby="featured-title">
-    <h2 id="featured-title">Featured projects</h2>
-    <div class="cards featured-cards" id="featured"></div>
-  </section>
-  <section class="library" aria-labelledby="projects-title">
-    <div class="section-head">
-      <div><h2 id="projects-title">More projects</h2><output id="count" aria-live="polite"></output></div>
-      <label><span class="assistive">Search more projects</span><input id="filter" type="search" placeholder="Search projects…" autocomplete="off"></label>
+
+<!-- FEATURED WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Featured <em>work</em></h2>
+      <span class="note">Built, shipped, live</span>
     </div>
-    <div class="filters" id="filters" aria-label="Filter by project type"></div>
-    <p id="loading" role="status">Loading projects…</p>
-    <div class="cards" id="projects"></div>
-  </section>
-</main>
-<footer class="container footer"><a href="https://github.com/Heyiamrajz/heyiamrajz.github.io">Master repository</a></footer>
-<script src="app.js?rev=__PAGES_SHA__" defer></script>
+
+    <a class="flagship" href="https://heyiamrajz.github.io/suomi-path/" target="_blank" rel="noopener">
+      <div class="flag-body">
+        <span class="tag">Flagship · Language platform</span>
+        <h3>Suomi Opettaja</h3>
+        <p>A Finnish learning platform that takes learners from A0 toward B2 — structured curriculum, practical dialogues and interactive exercises, with grammar explained in Nepali for learners who start where I started.</p>
+        <ul class="flag-points">
+          <li>Web app with Supabase accounts &amp; progress sync</li>
+          <li>Native Android &amp; iOS companion apps</li>
+          <li>Open source (MIT) — contributions welcome</li>
+        </ul>
+        <span class="open-link">Open the platform <span class="arr">↗</span></span>
+      </div>
+      <div class="flag-visual" aria-hidden="true">
+        <div class="float-card fc1"><b>A0 → B2</b>full curriculum</div>
+        <div class="phone">
+          <div class="app">🌱 Suomi Opettaja</div>
+          <div class="sub">Your Finnish journey · A0–B2</div>
+          <div class="lesson"><b>Minä olen…</b><span>Introducing yourself</span><div class="bar"><i style="width:100%"></i></div></div>
+          <div class="lesson"><b>Kaupassa</b><span>At the shop · numbers &amp; prices</span><div class="bar"><i style="width:64%"></i></div></div>
+          <div class="lesson"><b>Työpaikalla</b><span>Workplace Finnish</span><div class="bar"><i style="width:28%"></i></div></div>
+          <div class="chip-row"><span>Nepali explanations</span><span>Dialogues</span><span>Exercises</span></div>
+        </div>
+        <div class="float-card fc2"><b>MIT</b>open source</div>
+      </div>
+    </a>
+
+    <div class="rows">
+      <a class="row" href="https://heyiamrajz.github.io/paperwork-packet/" target="_blank" rel="noopener">
+        <span class="idx">/01</span>
+        <span>
+          <h3>Paperwork Packet <span class="cat">· PDF tools</span></h3>
+          <p>Merge, convert and edit PDFs entirely in the browser — no uploads, no sign-up, files never leave your device.</p>
+        </span>
+        <span class="go">↗</span>
+      </a>
+      <a class="row" href="https://heyiamrajz.github.io/cafe-recipe-costing/" target="_blank" rel="noopener">
+        <span class="idx">/02</span>
+        <span>
+          <h3>Café Recipe Costing <span class="cat">· Hospitality tool</span></h3>
+          <p>Calculate recipe and per-serving costs so a café menu is priced on numbers, not guesses.</p>
+        </span>
+        <span class="go">↗</span>
+      </a>
+      <a class="row" href="https://heyiamrajz.github.io/Tracker/" target="_blank" rel="noopener">
+        <span class="idx">/03</span>
+        <span>
+          <h3>Production Counter <span class="cat">· Operations</span></h3>
+          <p>Track and edit salmon production counts on the floor — built from the job, for the job.</p>
+        </span>
+        <span class="go">↗</span>
+      </a>
+      <a class="row" href="https://pypi.org/project/reprojob/" target="_blank" rel="noopener">
+        <span class="idx">/04</span>
+        <span>
+          <h3>reprojob <span class="cat">· Python package</span></h3>
+          <p>Run a job, get a manifest that proves what ran — hashes of inputs, outputs and environment, with optional offload to a free Kaggle kernel. Published on PyPI.</p>
+        </span>
+        <span class="go">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ALL PROJECTS -->
+<section class="light" id="projects">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>All <em>projects</em></h2>
+      <span class="note" id="proj-count"></span>
+    </div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+    <div class="grid-empty" id="grid-empty">Nothing in this category yet.</div>
+  </div>
+</section>
+
+<!-- WHAT I BRING -->
+<section id="bring">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>What I <em>bring</em></h2>
+      <span class="note">Three worlds, one person</span>
+    </div>
+
+    <div class="pillars rv">
+      <div class="pillar">
+        <span class="no">01 / OPERATIONS</span>
+        <h3>I've done the work, not just read about it</h3>
+        <p>Food production in Espoo, visa operations at VFS Global, insurance and office administration in Kathmandu. I know how shifts, queues, paperwork and people actually behave.</p>
+        <ul>
+          <li>Production &amp; shift operations</li>
+          <li>Customer-facing service</li>
+          <li>Documentation &amp; compliance</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="no">02 / SERVICE DESIGN</span>
+        <h3>Studying how services should feel</h3>
+        <p>Hospitality Management &amp; Service Design at Laurea University of Applied Sciences, graduating 2027 — turning frontline experience into better-designed services.</p>
+        <ul>
+          <li>Service design methods</li>
+          <li>Hospitality management</li>
+          <li>Customer experience thinking</li>
+        </ul>
+      </div>
+      <div class="pillar">
+        <span class="no">03 / BUILDING</span>
+        <h3>If it's broken, I build the tool</h3>
+        <p>Sixteen live sites and prototypes, a published Python package, and a language platform with mobile apps. Small, useful, shipped — that's the standard.</p>
+        <ul>
+          <li>JavaScript, HTML &amp; CSS, Python</li>
+          <li>Supabase, Git &amp; GitHub Actions</li>
+          <li>Swift &amp; Kotlin exploration</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="thesis rv">
+      <span class="tag">Thesis · RESKILL project</span>
+      <h3>Hospitality jobs of 2035</h3>
+      <p>My Laurea thesis looks at how hospitality work in Europe is changing — and what skills the people doing it will need next. Research grounded in the industry I work in every week.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="light" id="experience">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Experience <em>&amp; education</em></h2>
+      <span class="note">Kathmandu → Espoo</span>
+    </div>
+
+    <div class="exp">
+      <div class="rv">
+        <h3 class="col-title">Work</h3>
+        <div class="job">
+          <span class="when">2025 —<br>present</span>
+          <div>
+            <h4>Chef, Salmon Production</h4>
+            <div class="org">Food production facility · Espoo, Finland</div>
+            <p>Production work in a Finnish food facility — quality, pace and hygiene standards, plus the counter tool I built for the floor.</p>
+          </div>
+        </div>
+        <div class="job">
+          <span class="when">2024</span>
+          <div>
+            <h4>Operations Officer</h4>
+            <div class="org">VFS Global · Kathmandu, Nepal</div>
+            <p>Visa application operations — document checking, process accuracy and high-volume customer service.</p>
+          </div>
+        </div>
+        <div class="job">
+          <span class="when">2019 —<br>2025</span>
+          <div>
+            <h4>Insurance Agent</h4>
+            <div class="org">Siddhartha Premier Insurance · Kathmandu</div>
+            <p>Six years advising clients, handling policies and building long-term customer relationships.</p>
+          </div>
+        </div>
+        <div class="job">
+          <span class="when">2020 —<br>2023</span>
+          <div>
+            <h4>Office Administrator</h4>
+            <div class="org">Chamunda Nirman Sewa · Kathmandu</div>
+            <p>Administration, invoicing and coordination for a construction company.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rv">
+        <h3 class="col-title">Education</h3>
+        <div class="job">
+          <span class="when">Graduating<br>2027</span>
+          <div>
+            <h4>Hospitality Management &amp; Service Design</h4>
+            <div class="org">Laurea University of Applied Sciences · Finland</div>
+            <p>Bachelor's degree in progress. Thesis with the RESKILL project: “Hospitality jobs of 2035”.</p>
+          </div>
+        </div>
+        <div class="job">
+          <span class="when">2017 —<br>2021</span>
+          <div>
+            <h4>Bachelor's in Business Studies</h4>
+            <div class="org">Tribhuvan University · Nepal</div>
+            <p>Business foundations — accounting, management and marketing.</p>
+          </div>
+        </div>
+
+        <h3 class="col-title" style="margin-top:38px">Languages</h3>
+        <div class="lang">
+          <div class="l-top"><b>Nepali</b><span>Native</span></div>
+          <div class="bar"><i style="width:100%"></i></div>
+        </div>
+        <div class="lang">
+          <div class="l-top"><b>English</b><span>Advanced · working language</span></div>
+          <div class="bar"><i style="width:88%"></i></div>
+        </div>
+        <div class="lang">
+          <div class="l-top"><b>Finnish</b><span>A2 → B1 · learning daily</span></div>
+          <div class="bar"><i class="hot" style="width:42%"></i></div>
+        </div>
+
+        <div class="certs">
+          <span>Hygiene Passport</span>
+          <span>Alcohol Passport</span>
+          <span>Occupational Safety Card</span>
+          <span>Emergency First Aid</span>
+          <span>Driving licence B</span>
+        </div>
+        <p class="skills-line"><b>Toolbox:</b> JavaScript · Python · HTML/CSS · Supabase · Git &amp; GitHub · service design · operations coordination · customer service · documentation &amp; invoicing</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 class="rv">Let's build<span class="out">something</span><span class="lm">useful.</span></h2>
+    <p class="rv">A role where operations, service design and building things overlap? A project that needs someone who has stood on both sides of the counter? My inbox is open.</p>
+    <div class="contact-links">
+      <a class="c-link" href="mailto:rajeshdhakalfinland@gmail.com">
+        <span class="k">Email</span>
+        <span class="v">rajeshdhakal<em>finland</em>@gmail.com</span>
+      </a>
+      <a class="c-link" href="https://www.linkedin.com/in/heyiamrajz" target="_blank" rel="noopener">
+        <span class="k">LinkedIn</span>
+        <span class="v">in/heyiamrajz <em>↗</em></span>
+      </a>
+      <a class="c-link" href="https://github.com/Heyiamrajz" target="_blank" rel="noopener">
+        <span class="k">GitHub</span>
+        <span class="v">@Heyiamrajz <em>↗</em></span>
+      </a>
+      <a class="c-link" href="https://www.instagram.com/rajz_dkl" target="_blank" rel="noopener">
+        <span class="k">Instagram</span>
+        <span class="v">@rajz_dkl <em>↗</em></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Rajesh Dhakal · Espoo, Finland</span>
+    <span class="mono">HOSPITALITY × SERVICE DESIGN × SOFTWARE</span>
+  </div>
+</footer>
+
+<script>
+/* marquee */
+(function(){
+  var items = ["Operations","Service Design","Web Tools","Hospitality","Open Source","Finnish A0→B2","Espoo · Finland"];
+  var half = items.map(function(t){ return t + " <b>✦</b> "; }).join("");
+  document.getElementById("marquee").innerHTML = "<span>" + half + "</span><span>" + half + "</span>";
+})();
+
+/* projects */
+var PROJECTS = [
+  {title:"Suomi Path", icon:"FI", cls:"", kind:"Learning", desc:"Learn Finnish with lessons and practice exercises — the Suomi Opettaja platform.", url:"https://heyiamrajz.github.io/suomi-path/"},
+  {title:"Paperwork Packet", icon:"PDF", cls:"b", kind:"Utilities", desc:"Merge, convert and edit PDFs in your browser.", url:"https://heyiamrajz.github.io/paperwork-packet/"},
+  {title:"Café Recipe Costing", icon:"€", cls:"o", kind:"Tools", desc:"Calculate recipe and per-serving costs.", url:"https://heyiamrajz.github.io/cafe-recipe-costing/"},
+  {title:"Production Counter", icon:"TR", cls:"", kind:"Tools", desc:"Track and edit salmon production counts.", url:"https://heyiamrajz.github.io/Tracker/"},
+  {title:"Aroma Catering", icon:"AC", cls:"o", kind:"Websites", desc:"Nepali and Indian catering in Uusimaa.", url:"https://heyiamrajz.github.io/Aroma-Catering/"},
+  {title:"EcoDrift", icon:"ED", cls:"", kind:"Websites", desc:"Explore a smart washing machine concept — Laurea pitch project.", url:"https://heyiamrajz.github.io/EcoDrift-Website/"},
+  {title:"EPUB Wordbook", icon:"EP", cls:"p", kind:"Learning", desc:"Read an EPUB and save vocabulary as you go.", url:"https://heyiamrajz.github.io/epub-wordbook/"},
+  {title:"Photo Takeout Organizer", icon:"PH", cls:"b", kind:"Utilities", desc:"Find duplicate photos and recover capture dates from Takeout.", url:"https://heyiamrajz.github.io/photo-takeout-organizer/"},
+  {title:"Private Chat Archive", icon:"CH", cls:"p", kind:"Utilities", desc:"Search and print a WhatsApp text export locally.", url:"https://heyiamrajz.github.io/private-chat-archive/"},
+  {title:"Product Image Studio", icon:"IM", cls:"b", kind:"Utilities", desc:"Create listing images in common sizes.", url:"https://heyiamrajz.github.io/product-image-studio/"},
+  {title:"QR Code Generator", icon:"QR", cls:"", kind:"Utilities", desc:"Create a downloadable QR code from text or a link.", url:"https://heyiamrajz.github.io/QRCodeGenerator/"},
+  {title:"Hotel Reservations", icon:"HR", cls:"o", kind:"Prototypes", desc:"Browser demo of a hotel booking workflow, from the Python original.", url:"https://heyiamrajz.github.io/hotel_reservation_system/"},
+  {title:"Browser Remote Play", icon:"RP", cls:"p", kind:"Prototypes", desc:"Share a screen from one browser to another over a local network.", url:"https://heyiamrajz.github.io/browser-remote-play/"},
+  {title:"Delivered Furniture Prices", icon:"€", cls:"o", kind:"Prototypes", desc:"Compare complete bed packages by delivered price in Finland.", url:"https://heyiamrajz.github.io/finland-furniture-prices/"},
+  {title:"E-bike Parts Finder", icon:"EB", cls:"", kind:"Prototypes", desc:"Look up manufacturer-listed e-bike parts.", url:"https://heyiamrajz.github.io/ebike-parts-finder/"},
+  {title:"Personal Music Player", icon:"AU", cls:"p", kind:"Prototypes", desc:"Play and shuffle audio files from your device.", url:"https://heyiamrajz.github.io/personal-music-player/"}
+];
+
+var grid = document.getElementById("grid");
+var filtersEl = document.getElementById("filters");
+var countEl = document.getElementById("proj-count");
+var emptyEl = document.getElementById("grid-empty");
+var cats = ["All"].concat(PROJECTS.map(function(p){return p.kind;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+
+PROJECTS.forEach(function(p){
+  var a = document.createElement("a");
+  a.className = "card";
+  a.href = p.url; a.target = "_blank"; a.rel = "noopener";
+  a.dataset.kind = p.kind;
+  a.innerHTML =
+    '<span class="top"><span class="icon ' + p.cls + '">' + p.icon + '</span>' +
+    '<span class="kind">' + p.kind + '</span></span>' +
+    "<h3>" + p.title + "</h3><p>" + p.desc + "</p>" +
+    '<span class="open">Open site ↗</span>';
+  grid.appendChild(a);
+});
+
+function setFilter(cat){
+  var visible = 0;
+  Array.prototype.forEach.call(grid.children, function(card){
+    var show = cat === "All" || card.dataset.kind === cat;
+    card.classList.toggle("hide", !show);
+    if (show) visible++;
+  });
+  Array.prototype.forEach.call(filtersEl.children, function(btn){
+    btn.setAttribute("aria-pressed", String(btn.textContent === cat));
+  });
+  countEl.textContent = visible + " of " + PROJECTS.length + " live";
+  emptyEl.classList.toggle("show", visible === 0);
+}
+cats.forEach(function(cat){
+  var b = document.createElement("button");
+  b.type = "button"; b.textContent = cat;
+  b.setAttribute("aria-pressed", String(cat === "All"));
+  b.addEventListener("click", function(){ setFilter(cat); });
+  filtersEl.appendChild(b);
+});
+setFilter("All");
+
+/* reveal on scroll */
+var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!reduced && "IntersectionObserver" in window) {
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll(".rv").forEach(function(el){ io.observe(el); });
+} else {
+  document.querySelectorAll(".rv").forEach(function(el){ el.classList.add("in"); });
+}
+
+/* count-up stats */
+document.querySelectorAll("[data-count]").forEach(function(el){
+  var target = parseInt(el.dataset.count, 10);
+  if (reduced) { el.textContent = target; return; }
+  var start = null;
+  function step(ts){
+    if (!start) start = ts;
+    var t = Math.min((ts - start) / 1100, 1);
+    el.textContent = Math.round(target * (1 - Math.pow(1 - t, 3)));
+    if (t < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+});
+</script>
+</body>
+</html>
