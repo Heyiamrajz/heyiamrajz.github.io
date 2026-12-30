@@ -54,15 +54,6 @@
     "group": "project"
   },
   {
-    "name": "Personal_Website",
-    "title": "Rajesh Dhakal Portfolio",
-    "category": "Websites",
-    "icon": "RD",
-    "description": "Portfolio and personal projects.",
-    "url": "https://heyiamrajz.github.io/Personal_Website/",
-    "group": "project"
-  },
-  {
     "name": "epub-wordbook",
     "title": "EPUB Wordbook",
     "category": "Learning",

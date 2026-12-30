@@ -13,7 +13,6 @@
 
 - [Aroma Catering](https://heyiamrajz.github.io/Aroma-Catering/)
 - [EcoDrift](https://heyiamrajz.github.io/EcoDrift-Website/)
-- [Rajesh Dhakal Portfolio](https://heyiamrajz.github.io/Personal_Website/)
 - [EPUB Wordbook](https://heyiamrajz.github.io/epub-wordbook/)
 - [Photo Takeout Organizer](https://heyiamrajz.github.io/photo-takeout-organizer/)
 - [Private Chat Archive](https://heyiamrajz.github.io/private-chat-archive/)
