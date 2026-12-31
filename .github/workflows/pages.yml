@@ -23,7 +23,7 @@ jobs:
       - name: Stage public files
         run: |
           mkdir -p dist
-          cp -- site/index.html site/prototypes.html site/app.js site/style.css site/projects.json site/image-tools.html site/CNAME dist/
+          cp -- site/index.html site/prototypes.html site/app.js site/style.css site/projects.json site/image-tools.html site/CNAME site/qr-code-generator.html site/password-generator.html site/unit-converter.html site/color-picker.html site/text-tools.html site/nepali-date.html dist/
           sed -i "s/__PAGES_SHA__/$GITHUB_SHA/g" dist/index.html dist/prototypes.html
       - name: Upload the website
         uses: actions/upload-pages-artifact@v4
