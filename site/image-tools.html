@@ -82,8 +82,13 @@ label{color:var(--dim);margin-right:12px;display:inline-block;margin-bottom:10px
 .panel p{color:var(--dim);line-height:1.55;margin:8px 0}
 .mono-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--marigold);margin:22px 0 6px}
 #bgEdit{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
-.stage{position:relative;margin-top:16px;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/24px 24px;border-radius:20px;overflow:hidden;text-align:center;border:1px solid var(--line)}
-canvas#cv{max-width:100%;display:block;margin:auto;touch-action:none}
+.stage{position:relative;margin-top:16px;height:min(62vh,560px);min-height:320px;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/24px 24px;border-radius:20px;overflow:auto;display:flex;border:1px solid var(--line)}
+@media(max-width:560px){.stage{height:52vh;min-height:280px}}
+.zoombar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:16px}
+.zoombar .zlabel{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--dim);min-width:52px;text-align:center}
+button.active{background:var(--marigold);color:var(--ink)}
+#brushCursor{position:absolute;border:2px solid var(--marigold);border-radius:50%;pointer-events:none;display:none;transform:translate(-50%,-50%);z-index:5;box-shadow:0 0 0 1px rgba(8,20,16,.6)}
+canvas#cv{display:block;margin:auto;flex:none;touch-action:none}
 #sel{position:absolute;border:2px dashed var(--lime);background:rgba(200,241,105,.18);display:none;pointer-events:none}
 progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10px 0}
 .swatches button{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid var(--line)}
@@ -131,7 +136,14 @@ progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10p
 </div>
 
 <div id="bgEdit" hidden>
-<p class="mono-label">Edit the cutout</p>
+<p class="mono-label">Fix the cutout</p>
+<p>Did it cut away something you need, or leave something behind? Paint over the photo to fix it. <strong style="color:var(--paper)">Erase</strong> removes leftover bits. <strong style="color:var(--paper)">Restore</strong> brings back parts of the original photo. Zoom in below for fine edges.</p>
+<div class="row">
+<button id="brushErase" class="ghost">✕ Erase brush</button>
+<button id="brushRestore" class="ghost">↩ Restore brush</button>
+<label>Brush size <input type="range" id="brushSize" min="6" max="220" value="48"> <span id="brushSizeVal">48</span></label>
+</div>
+<p class="mono-label">More edits</p>
 <div class="row">
 <input type="text" id="bgText" placeholder="Add text">
 <button id="bgAddText" class="ghost">Add text</button>
@@ -145,7 +157,7 @@ progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10p
 <label>Colour <input type="range" id="bgSat" min="0" max="220" value="100"></label>
 <button id="bgAdjust" class="ghost">Apply look</button>
 </div>
-<p>Drag on the photo to select an area, then crop. Backdrop, text and look all stay in this view.</p>
+<p>With no brush selected, drag on the photo to select an area, then crop.</p>
 </div>
 </div>
 <div class="panel" id="p-compress">
@@ -215,7 +227,8 @@ progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10p
 </div>
 
 
-<div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas><div id="sel"></div></div>
+<div class="zoombar"><span style="color:var(--dim);font-weight:600">Zoom:</span><button id="zoomOut" class="ghost" type="button">−</button><span class="zlabel" id="zoomVal">100%</span><button id="zoomIn" class="ghost" type="button">+</button><button id="zoomFit" class="ghost" type="button">Fit</button><input type="range" id="zoomRange" min="25" max="400" value="100" aria-label="Zoom"></div>
+<div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas><div id="sel"></div><div id="brushCursor"></div></div>
 <div class="row">
 <button id="download" disabled>Download PNG</button>
 <button id="undo" class="ghost" disabled>Undo</button>
@@ -229,13 +242,28 @@ progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10p
 <script>
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
-let orig=null,origName='photo',origSize=0,undoStack=[],sel=null,dragStart=null,baseSnapshot=null,currentFile=null;
+let orig=null,origName='photo',origSize=0,undoStack=[],sel=null,dragStart=null,baseSnapshot=null,currentFile=null,origImg=null,zoom=1,brushMode=null,painting=false,lastPaint=null,backdropMode='transparent',cutoutReady=false;
 
 function setMsg(t){$('msg').textContent=t;}
 function info(){
   $('info').textContent=orig?('Size: '+cv.width+' × '+cv.height+' px · original file '+(origSize/1024).toFixed(0)+' KB'):'';
-  $('rw').value=cv.width;$('rh').value=cv.height;
+  $('rw').value=cv.width;$('rh').value=cv.height;fitCanvas();
 }
+function fitCanvas(){
+  const st=$('stage');if(!st||!cv.width)return;
+  const availW=Math.max(200,st.clientWidth-24),availH=Math.max(200,st.clientHeight-24);
+  const scale=Math.min(availW/cv.width,availH/cv.height);
+  cv.style.width=Math.max(40,Math.round(cv.width*scale*zoom))+'px';
+  cv.style.height=Math.max(40,Math.round(cv.height*scale*zoom))+'px';
+  $('zoomVal').textContent=Math.round(zoom*100)+'%';
+  $('zoomRange').value=Math.round(zoom*100);
+}
+function setZoom(z){zoom=Math.min(4,Math.max(.25,z));fitCanvas();}
+$('zoomIn').addEventListener('click',()=>setZoom(zoom*1.25));
+$('zoomOut').addEventListener('click',()=>setZoom(zoom/1.25));
+$('zoomFit').addEventListener('click',()=>setZoom(1));
+$('zoomRange').addEventListener('input',e=>setZoom(+e.target.value/100));
+window.addEventListener('resize',fitCanvas);
 function snapshot(){return cv.toDataURL('image/png');}
 function pushUndo(){undoStack.push(snapshot());if(undoStack.length>20)undoStack.shift();$('undo').disabled=false;}
 function drawFrom(src,w,h){
@@ -254,6 +282,10 @@ async function loadFile(file){
   await drawFrom(url);
   orig=snapshot();undoStack=[];$('undo').disabled=true;
   $('download').disabled=false;$('reset').disabled=false;
+  origImg=new Image();origImg.src=url;
+  zoom=1;brushMode=null;cutoutReady=false;backdropMode='transparent';updateBrushButtons();
+  document.getElementById('bgEdit').hidden=true;document.getElementById('bgSwatches').hidden=true;
+  fitCanvas();
   setMsg('Photo loaded.');document.body.classList.add('has-photo');
 }
 $('file').addEventListener('change',e=>loadFile(e.target.files[0]));
@@ -323,22 +355,90 @@ function canvasPos(e){
   return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,
           cx:e.clientX-r.left,cy:e.clientY-r.top,r};
 }
+// Erase / restore brush for fixing the cutout
+function updateBrushButtons(){
+  $('brushErase').classList.toggle('active',brushMode==='erase');
+  $('brushRestore').classList.toggle('active',brushMode==='restore');
+  cv.style.cursor=brushMode?'none':'default';
+  if(!brushMode)$('brushCursor').style.display='none';
+}
+async function setBrush(mode){
+  brushMode=brushMode===mode?null:mode;
+  clearSelection();
+  if(brushMode&&backdropMode!=='transparent'){
+    const sw=document.querySelector('[data-bg="transparent"]');
+    if(sw){sw.click();await new Promise(r=>setTimeout(r,80));}
+  }
+  updateBrushButtons();
+  setMsg(brushMode==='erase'?'Erase brush on. Paint over leftover bits to remove them.':brushMode==='restore'?'Restore brush on. Paint to bring back parts of the original photo.':'Brush off. Drag to select an area.');
+}
+$('brushErase').addEventListener('click',()=>setBrush('erase'));
+$('brushRestore').addEventListener('click',()=>setBrush('restore'));
+$('brushSize').addEventListener('input',e=>$('brushSizeVal').textContent=e.target.value);
+function paintAt(e){
+  const p=canvasPos(e),r=cv.getBoundingClientRect();
+  const radius=(+$('brushSize').value/2)*cv.width/r.width;
+  const from=lastPaint||p;
+  ctx.save();
+  if(brushMode==='erase'){
+    ctx.globalCompositeOperation='destination-out';
+    ctx.strokeStyle='rgba(0,0,0,1)';ctx.fillStyle='rgba(0,0,0,1)';
+    ctx.lineWidth=radius*2;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.beginPath();ctx.moveTo(from.x,from.y);ctx.lineTo(p.x,p.y);ctx.stroke();
+    ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fill();
+  }else if(brushMode==='restore'&&origImg&&origImg.complete){
+    // stamp original photo along the stroke, clipped to brush circles
+    const dist=Math.hypot(p.x-from.x,p.y-from.y),steps=Math.max(1,Math.ceil(dist/(radius/3)));
+    for(let i=0;i<=steps;i++){
+      const x=from.x+(p.x-from.x)*i/steps,y=from.y+(p.y-from.y)*i/steps;
+      ctx.save();ctx.beginPath();ctx.arc(x,y,radius,0,Math.PI*2);ctx.clip();
+      ctx.drawImage(origImg,0,0,cv.width,cv.height);ctx.restore();
+    }
+  }
+  ctx.restore();
+  lastPaint=p;
+}
+function moveBrushCursor(e){
+  if(!brushMode)return;
+  const c=$('brushCursor'),st=$('stage'),sr=st.getBoundingClientRect(),size=+$('brushSize').value;
+  c.style.display='block';c.style.width=size+'px';c.style.height=size+'px';
+  c.style.left=(e.clientX-sr.left+st.scrollLeft)+'px';
+  c.style.top=(e.clientY-sr.top+st.scrollTop)+'px';
+}
+cv.addEventListener('pointerleave',()=>$('brushCursor').style.display='none');
+window.__cutoutReady=()=>{cutoutReady=true;backdropMode='transparent';};
+document.getElementById('bgSwatches').addEventListener('click',e=>{
+  if(e.target.dataset&&e.target.dataset.bg)backdropMode=e.target.dataset.bg;
+});
 cv.addEventListener('pointerdown',e=>{
   if(!orig)return;
-  dragStart=canvasPos(e);sel=null;cv.setPointerCapture(e.pointerId);
+  cv.setPointerCapture(e.pointerId);
+  if(brushMode){pushUndo();painting=true;lastPaint=null;paintAt(e);moveBrushCursor(e);return;}
+  dragStart=canvasPos(e);sel=null;
 });
 cv.addEventListener('pointermove',e=>{
+  moveBrushCursor(e);
+  if(painting){paintAt(e);return;}
   if(!dragStart)return;
   const p=canvasPos(e),s=$('sel'),stage=$('stage').getBoundingClientRect(),r=cv.getBoundingClientRect();
   const x=Math.min(dragStart.cx,p.cx),y=Math.min(dragStart.cy,p.cy);
   const w=Math.abs(p.cx-dragStart.cx),h=Math.abs(p.cy-dragStart.cy);
   s.style.display='block';
-  s.style.left=(r.left-stage.left+x)+'px';s.style.top=(r.top-stage.top+y)+'px';
+  const stEl=$('stage');s.style.left=(r.left-stage.left+x+stEl.scrollLeft)+'px';s.style.top=(r.top-stage.top+y+stEl.scrollTop)+'px';
   s.style.width=w+'px';s.style.height=h+'px';
   sel={x:Math.min(dragStart.x,p.x),y:Math.min(dragStart.y,p.y),
        w:Math.abs(p.x-dragStart.x),h:Math.abs(p.y-dragStart.y)};
 });
-cv.addEventListener('pointerup',()=>{dragStart=null;if(sel&&(sel.w<8||sel.h<8))clearSelection();});
+cv.addEventListener('pointerup',()=>{
+  if(painting){
+    painting=false;lastPaint=null;bgBase=null;
+    // keep backdrop redraws in sync with brush fixes
+    cv.toBlob(b=>{if(b&&window.__updateBgResult)window.__updateBgResult(URL.createObjectURL(b));},'image/png');
+    setMsg(brushMode==='erase'?'Erased. Keep painting, or switch brush.':'Restored. Keep painting, or switch brush.');
+    return;
+  }
+  dragStart=null;if(sel&&(sel.w<8||sel.h<8))clearSelection();
+});
 function clearSelection(){sel=null;$('sel').style.display='none';}
 $('clearSel').addEventListener('click',clearSelection);
 $('clearSel2').addEventListener('click',clearSelection);
@@ -549,12 +649,13 @@ $b('doBg').addEventListener('click',async()=>{
     bgResultUrl=URL.createObjectURL(blob);
     await drawFrom(bgResultUrl);
     $b('bgSwatches').hidden=false;
-    setMsg('Background removed. Edit the cutout right here, then download.');document.getElementById('bgEdit').hidden=false;
+    setMsg('Background removed. Fix the cutout with the erase and restore brushes below, then download.');document.getElementById('bgEdit').hidden=false;if(window.__cutoutReady)window.__cutoutReady();
   }catch(err){
     console.error(err);setMsg('Sorry, that photo could not be processed. Try a JPG or PNG photo.');
   }
   $b('bgBar').style.display='none';$b('doBg').disabled=false;bgBusy=false;
 });
+window.__updateBgResult=url=>{bgResultUrl=url;bgBackdrop='transparent';};
 $b('bgSwatches').addEventListener('click',async e=>{
   const bg=e.target.dataset&&e.target.dataset.bg;if(!bg||!bgResultUrl)return;
   if(bg===bgBackdrop)return;
