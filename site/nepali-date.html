@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nepali Date Converter — Rajesh Dhakal</title>
+<meta name="description" content="Convert English (AD) dates to Nepali (BS) and Nepali to English. Today's Nepali date and age calculator.">
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07231b;--panel:#0d3529;--line:#26503f;--ink:#eef5ec;--dim:#b9cec0;--lime:#c8f169;--dark:#081410}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--ink);margin:0;padding:28px 20px 48px}
+.wrap{max-width:900px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--lime)}
+h1{font-size:clamp(34px,6vw,54px);margin:26px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--lime);font-style:normal}
+.lead{color:var(--dim);line-height:1.6;max-width:640px;margin:0 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:16px 0}
+.today{font-size:clamp(22px,4vw,32px);font-weight:800}
+.today small{display:block;font-size:15px;color:var(--dim);font-weight:500;margin-top:6px}
+label{color:var(--dim);display:block;margin:12px 0 6px;font-size:14px}
+input,select{background:#0a2c21;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;font-size:16px;width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+.result{font-size:clamp(20px,3.5vw,28px);font-weight:800;color:var(--lime);margin-top:16px;min-height:1.2em}
+.sub{color:var(--dim);margin-top:4px}
+h2{margin:0 0 4px;font-size:22px}
+footer{color:var(--dim);font-size:13px;margin-top:28px;line-height:1.6}
+a{color:var(--lime)}
+</style></head><body><div class="wrap">
+<div class="top"><a class="brand" href="/">RAJESH <span>DHAKAL</span></a><a href="/">← Portfolio</a></div>
+<h1>Nepali Date <em>Converter</em></h1>
+<p class="lead">English (AD) to Nepali (BS), and Nepali to English. Works in your browser.</p>
+
+<div class="card"><div class="today" id="todayBs">…<small id="todayAd"></small></div></div>
+
+<div class="card"><h2>English → Nepali</h2>
+<label for="adDate">English date (AD)</label>
+<input type="date" id="adDate">
+<div class="result" id="adResult"></div><div class="sub" id="adSub"></div></div>
+
+<div class="card"><h2>Nepali → English</h2>
+<div class="grid">
+<div><label for="bsYear">Year (BS)</label><input type="number" id="bsYear" min="2000" max="2090"></div>
+<div><label for="bsMonth">Month</label><select id="bsMonth"></select></div>
+<div><label for="bsDay">Day</label><input type="number" id="bsDay" min="1" max="32"></div>
+</div>
+<div class="result" id="bsResult"></div><div class="sub" id="bsSub"></div></div>
+
+<div class="card"><h2>Age calculator</h2>
+<label for="dob">Date of birth (AD)</label>
+<input type="date" id="dob">
+<div class="result" id="ageResult"></div><div class="sub" id="ageSub"></div></div>
+
+<footer>BS months have 29 to 32 days and change each year, so conversion uses the published month-length table (BS 2000–2090). Far-future years can still change in the official calendar.</footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/nepali-date-converter@3.4.2/dist/nepali-date-converter.umd.js"></script>
+<script>
+const months=["Baisakh","Jestha","Asar","Shrawan","Bhadra","Ashwin","Kartik","Mangsir","Poush","Magh","Falgun","Chaitra"];
+const monthsNp=["बैशाख","जेठ","असार","साउन","भदौ","असोज","कात्तिक","मंसिर","पुस","माघ","फागुन","चैत"];
+const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const $=id=>document.getElementById(id);
+const sel=$("bsMonth");
+months.forEach((m,i)=>{const o=document.createElement("option");o.value=i;o.textContent=m+" ("+monthsNp[i]+")";sel.appendChild(o)});
+function fmtBs(nd){return nd.getDate()+" "+months[nd.getMonth()]+" "+nd.getYear()+" BS"}
+function fmtBsNp(nd){return nd.getDate()+" "+monthsNp[nd.getMonth()]+" "+nd.getYear()}
+function fmtAd(d){return days[d.getDay()]+", "+d.toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}
+const now=new Date();
+try{
+  const t=new NepaliDate(now);
+  $("todayBs").firstChild.textContent="Today: "+fmtBs(t)+" · "+fmtBsNp(t);
+  $("todayAd").textContent=fmtAd(now)+" AD";
+  $("bsYear").value=t.getYear();sel.value=t.getMonth();$("bsDay").value=t.getDate();
+}catch(e){$("todayBs").firstChild.textContent="Today: "+fmtAd(now)}
+$("adDate").value=now.toISOString().slice(0,10);
+function convertAd(){
+  const v=$("adDate").value;if(!v)return;
+  const [y,m,d]=v.split("-").map(Number);
+  try{const nd=new NepaliDate(new Date(y,m-1,d));
+    $("adResult").textContent=fmtBs(nd);
+    $("adSub").textContent=fmtBsNp(nd)+" · "+days[new Date(y,m-1,d).getDay()];
+  }catch(e){$("adResult").textContent="Out of range";$("adSub").textContent="Supported: BS 2000–2090."}
+}
+function convertBs(){
+  const y=+$("bsYear").value,m=+sel.value,d=+$("bsDay").value;
+  if(!y||!d)return;
+  try{const nd=new NepaliDate(y,m,d);const ad=nd.toJsDate();
+    const local=new Date(ad.getUTCFullYear(),ad.getUTCMonth(),ad.getUTCDate());
+    $("bsResult").textContent=fmtAd(local)+" AD";
+    $("bsSub").textContent=fmtBsNp(nd);
+  }catch(e){$("bsResult").textContent="Invalid date";$("bsSub").textContent="Check the day for that month and year."}
+}
+function age(){
+  const v=$("dob").value;if(!v)return;
+  const [y,m,d]=v.split("-").map(Number);
+  const dob=new Date(y,m-1,d),t=new Date();t.setHours(0,0,0,0);
+  if(dob>t){$("ageResult").textContent="Date is in the future";$("ageSub").textContent="";return}
+  let years=t.getFullYear()-y,monthsA=t.getMonth()-(m-1),daysA=t.getDate()-d;
+  if(daysA<0){monthsA--;daysA+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}
+  if(monthsA<0){years--;monthsA+=12}
+  $("ageResult").textContent=years+" years, "+monthsA+" months, "+daysA+" days";
+  try{$("ageSub").textContent="Born "+fmtBs(new NepaliDate(dob))}catch(e){$("ageSub").textContent=""}
+}
+$("adDate").addEventListener("input",convertAd);
+["bsYear","bsMonth","bsDay"].forEach(id=>$(id).addEventListener("input",convertBs));
+$("dob").addEventListener("input",age);
+convertAd();convertBs();
+</script></body></html>
