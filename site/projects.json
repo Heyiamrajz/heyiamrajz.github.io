@@ -1,7 +1,56 @@
 [
-  {"name":"suomi-path","title":"Suomi Opettaja","category":"Learning","icon":"FI","description":"Finnish lessons from A0 to B2, with grammar explained in Nepali.","url":"https://heyiamrajz.github.io/suomi-path/","group":"featured"},
-  {"name":"paperwork-packet","title":"Paperwork Packet","category":"Tools","icon":"PDF","description":"Merge, convert and edit PDFs in your browser.","url":"https://rajeshdhakal.com.np/paperwork-packet/","group":"featured"},
-  {"name":"bg-remove-studio","title":"BG Remove Studio","category":"Tools","icon":"BG","description":"Remove a plain photo background in your browser.","url":"https://rajeshdhakal.com.np/paperwork-packet/bg-remove.html","group":"featured"},
-  {"name":"cafe-recipe-costing","title":"Café Recipe Costing","category":"Tools","icon":"€","description":"Recipe and per-serving costs for café menus.","url":"https://heyiamrajz.github.io/cafe-recipe-costing/","group":"featured"},
-  {"name":"Tracker","title":"Production Counter","category":"Work","icon":"TR","description":"Track salmon production counts at work.","url":"https://heyiamrajz.github.io/Tracker/","group":"featured"}
+  {
+    "name": "suomi-path",
+    "title": "Suomi Opettaja",
+    "category": "Learning",
+    "icon": "FI",
+    "description": "Finnish lessons from A0 to B2, with grammar explained in Nepali.",
+    "url": "https://heyiamrajz.github.io/suomi-path/",
+    "group": "featured"
+  },
+  {
+    "name": "paperwork-packet",
+    "title": "Paperwork Packet",
+    "category": "Tools",
+    "icon": "PDF",
+    "description": "Merge, convert and edit PDFs in your browser.",
+    "url": "https://rajeshdhakal.com.np/paperwork-packet/",
+    "group": "featured"
+  },
+  {
+    "name": "bg-remove-studio",
+    "title": "BG Remove Studio",
+    "category": "Tools",
+    "icon": "BG",
+    "description": "Remove a photo background automatically in your browser.",
+    "url": "https://rajeshdhakal.com.np/paperwork-packet/bg-remove.html",
+    "group": "featured"
+  },
+  {
+    "name": "image-tools",
+    "title": "Image Tools",
+    "category": "Tools",
+    "icon": "IMG",
+    "description": "Compress, resize, crop, convert and edit photos in your browser.",
+    "url": "https://rajeshdhakal.com.np/paperwork-packet/image-tools.html",
+    "group": "featured"
+  },
+  {
+    "name": "cafe-recipe-costing",
+    "title": "Café Recipe Costing",
+    "category": "Tools",
+    "icon": "€",
+    "description": "Recipe and per-serving costs for café menus.",
+    "url": "https://heyiamrajz.github.io/cafe-recipe-costing/",
+    "group": "featured"
+  },
+  {
+    "name": "Tracker",
+    "title": "Production Counter",
+    "category": "Work",
+    "icon": "TR",
+    "description": "Track salmon production counts at work.",
+    "url": "https://heyiamrajz.github.io/Tracker/",
+    "group": "featured"
+  }
 ]
