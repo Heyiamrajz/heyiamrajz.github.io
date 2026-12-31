@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Unit <em>Converter</em> — Rajesh Dhakal</title><meta name="description" content="Length, weight, temperature, speed and data, converted as you type."><style>*{box-sizing:border-box}:root{--bg:#07231b;--panel:#0d3529;--line:#26503f;--ink:#eef5ec;--dim:#b9cec0;--lime:#c8f169;--dark:#081410}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--ink);margin:0;padding:28px 20px 48px}
+.wrap{max-width:820px;margin:auto}.brand{font-weight:800;color:var(--ink);text-decoration:none}.brand span{color:var(--lime)}
+h1{font-size:clamp(34px,6vw,54px);margin:26px 0 8px}h1 em{color:var(--lime);font-style:normal}.lead{color:var(--dim);line-height:1.6}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+button{background:var(--lime);color:var(--dark);border:0;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input,select,textarea{background:#0a2c21;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;margin:6px 0 14px;font-size:16px}
+label{color:var(--dim);font-size:14px}.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:140px}
+.out{font-family:ui-monospace,monospace;font-size:20px;word-break:break-all;background:#0a2c21;border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+input[type=checkbox]{width:auto}input[type=color]{height:90px;padding:4px}.swatch{height:120px;border-radius:14px;border:1px solid var(--line)}
+canvas{background:#fff;border-radius:14px;max-width:100%}footer{color:var(--dim);font-size:14px;margin-top:24px}footer a{color:var(--lime)}</style></head><body><div class="wrap">
+<a class="brand" href="/">RAJESH <span>DHAKAL</span></a><h1>Unit <em>Converter</em></h1><p class="lead">Length, weight, temperature, speed and data, converted as you type. Free, no account. Everything runs in your browser.</p>
+<div class="card"><label>Category</label><select id="cat" onchange="fill()"><option value="len">Length</option><option value="wt">Weight</option><option value="temp">Temperature</option><option value="sp">Speed</option><option value="data">Data</option></select>
+<div class="row"><div><label>From</label><input id="v" type="number" value="1" oninput="conv()"><select id="from" onchange="conv()"></select></div>
+<div><label>To</label><div class="out" id="out" style="margin-top:6px"></div><select id="to" onchange="conv()"></select></div></div>
+<button class="ghost" onclick="[from.value,to.value]=[to.value,from.value];conv()">Swap</button></div><footer>More tools: <a href="/image-tools.html">Image Tools</a> · <a href="/paperwork-packet/">PDF Tools</a> · <a href="/">Portfolio</a></footer></div>
+<script>const U={len:{m:1,km:1000,cm:.01,mm:.001,mile:1609.344,yard:.9144,foot:.3048,inch:.0254},
+wt:{kg:1,g:.001,tonne:1000,lb:.453592,oz:.0283495},sp:{'km/h':1,'m/s':3.6,mph:1.60934,knot:1.852},
+data:{MB:1,KB:.001,GB:1000,TB:1e6,byte:1e-6},temp:{Celsius:0,Fahrenheit:1,Kelvin:2}};
+function fill(){let k=Object.keys(U[cat.value]);from.innerHTML=to.innerHTML=k.map(x=>`<option>${x}</option>`).join('');to.selectedIndex=1;conv()}
+function conv(){let x=parseFloat(v.value)||0,r;
+if(cat.value=='temp'){let c=from.value=='Celsius'?x:from.value=='Fahrenheit'?(x-32)*5/9:x-273.15;r=to.value=='Celsius'?c:to.value=='Fahrenheit'?c*9/5+32:c+273.15}
+else r=x*U[cat.value][from.value]/U[cat.value][to.value];
+out.textContent=(Math.round(r*1e6)/1e6)+' '+to.value}fill();</script></body></html>
