@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image Tools — Rajesh Dhakal</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#07231b;--panel:#0d3529;--line:#26503f;--ink:#eef5ec;--dim:#b9cec0;--lime:#c8f169;--dark:#081410}
+body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--ink);margin:0;padding:28px 20px 48px}
+.wrap{max-width:1040px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.04em;color:var(--ink);text-decoration:none}
+.brand span{color:var(--lime)}
+h1{font-size:clamp(34px,6vw,54px);margin:26px 0 8px;letter-spacing:-.02em}
+h1 em{color:var(--lime);font-style:normal}
+.lead{color:var(--dim);line-height:1.6;max-width:640px;margin:0 0 22px}
+button,label.btn{background:var(--lime);color:var(--dark);border:0;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;display:inline-block;margin:4px 4px 4px 0;font-size:14px;transition:transform .12s,opacity .12s}
+button:hover,label.btn:hover{transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input[type=file]{display:none}
+input[type=number],input[type=text],select{background:#0a2c21;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;width:110px}
+input[type=text]{width:220px}
+input[type=range]{accent-color:var(--lime)}
+label{color:var(--dim);margin-right:12px;display:inline-block;margin-bottom:10px}
+.row{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.drop{border:2px dashed var(--line);border-radius:20px;padding:34px 24px;text-align:center;color:var(--dim);cursor:pointer;background:#0a2c2188;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--lime);background:#0f3d2f}
+.drop strong{color:var(--ink);display:block;font-size:18px;margin-bottom:6px}
+#msg{font-weight:650;margin:16px 0 2px}
+#info{color:var(--dim);margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+button.tab{background:#0d3529;color:var(--ink);border:1px solid var(--line);margin:0;padding:10px 16px}
+button.tab.on{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+button.tab.hero{border-color:var(--lime)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;display:none}
+.panel.on{display:block}
+.panel p{color:var(--dim);line-height:1.55}
+.stage{position:relative;margin-top:16px;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/24px 24px;border-radius:16px;overflow:hidden;text-align:center;border:1px solid var(--line)}
+canvas#cv{max-width:100%;display:block;margin:auto;touch-action:none}
+#sel{position:absolute;border:2px dashed var(--lime);background:rgba(200,241,105,.18);display:none;pointer-events:none}
+a{color:var(--lime)}
+progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10px 0}
+.swatches button{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid var(--line)}
+.foot{margin-top:26px;color:var(--dim)}
+@media(max-width:640px){body{padding:20px 14px 40px}button.tab{padding:9px 13px;font-size:13px}}
+</style></head><body><div class="wrap">
+<div class="top"><a class="brand" href="https://rajeshdhakal.com.np/">RAJESH <span>DHAKAL</span></a><a href="https://rajeshdhakal.com.np/paperwork-packet/">PDF tools</a></div>
+<h1>Image <em>Tools</em></h1>
+<p class="lead">Remove backgrounds, compress, resize, crop, convert and edit photos right in your browser. No account, no upload. Files stay on your device.</p>
+
+<div class="drop" id="drop">
+<strong>Drop a photo here</strong><p style="margin:0 0 14px">or paste one from your clipboard</p>
+<label class="btn">Upload photo<input type="file" id="file" accept="image/*"></label>
+</div>
+<p id="msg">No photo yet.</p>
+<p id="info" style="margin:0"></p>
+
+<div class="tools" id="tabs">
+<button class="tab hero on" data-p="bg">Remove background</button>
+<button class="tab" data-p="compress">Compress</button>
+<button class="tab" data-p="resize">Resize</button>
+<button class="tab" data-p="crop">Crop</button>
+<button class="tab" data-p="convert">Convert</button>
+<button class="tab" data-p="rotate">Rotate &amp; flip</button>
+<button class="tab" data-p="watermark">Watermark</button>
+<button class="tab" data-p="meme">Text / meme</button>
+<button class="tab" data-p="blur">Blur / pixelate</button>
+<button class="tab" data-p="adjust">Photo editor</button>
+</div>
+
+<div class="panel on" id="p-bg">
+<p>Upload a photo and remove its background automatically. The first photo takes a little longer while the removal model downloads once. The result appears below, ready to edit further or download as PNG.</p>
+<button id="doBg">Remove background</button>
+<progress id="bgBar" max="100" value="0"></progress>
+<div class="row swatches" id="bgSwatches" hidden>
+<span style="color:var(--dim);margin-right:4px">Backdrop:</span>
+<button type="button" data-bg="transparent" title="Transparent" style="background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/12px 12px"></button>
+<button type="button" data-bg="#ffffff" title="White" style="background:#fff"></button>
+<button type="button" data-bg="#000000" title="Black" style="background:#000"></button>
+<button type="button" data-bg="#c8f169" title="Lime" style="background:#c8f169"></button>
+<button type="button" data-bg="#0a2e24" title="Green" style="background:#0a2e24"></button>
+</div>
+</div>
+
+<div class="panel" id="p-compress">
+<label>Quality <input type="range" id="q" min="10" max="100" value="75"> <span id="qv">75</span>%</label>
+<label>Max width <input type="number" id="maxw" placeholder="original"></label>
+<button id="doCompress">Compress &amp; download JPG</button>
+<p>Lower quality and smaller width make a much smaller file.</p>
+</div>
+
+<div class="panel" id="p-resize">
+<label>Width <input type="number" id="rw"></label>
+<label>Height <input type="number" id="rh"></label>
+<label><input type="checkbox" id="keep" checked> Keep proportions</label>
+<button id="doResize">Resize</button>
+<div class="row"><button class="ghost pct" data-pct="25">25%</button><button class="ghost pct" data-pct="50">50%</button><button class="ghost pct" data-pct="75">75%</button><button class="ghost pct" data-pct="150">150%</button><button class="ghost pct" data-pct="200">200%</button></div>
+</div>
+
+<div class="panel" id="p-crop">
+<p>Drag on the photo to select the part to keep, then apply.</p>
+<button id="doCrop">Crop to selection</button>
+<button class="ghost" id="clearSel">Clear selection</button>
+</div>
+
+<div class="panel" id="p-convert">
+<label>Format <select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>
+<label>Quality <input type="range" id="cq" min="10" max="100" value="90"></label>
+<button id="doConvert">Convert &amp; download</button>
+</div>
+
+<div class="panel" id="p-rotate">
+<button id="rotL">Rotate left</button><button id="rotR">Rotate right</button>
+<button id="flipH">Flip horizontal</button><button id="flipV">Flip vertical</button>
+</div>
+
+<div class="panel" id="p-watermark">
+<label>Text <input type="text" id="wmText" value="© Rajesh Dhakal"></label>
+<label>Position <select id="wmPos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="c">Centre</option></select></label>
+<label>Size <input type="range" id="wmSize" min="12" max="120" value="36"></label>
+<label>Opacity <input type="range" id="wmOp" min="10" max="100" value="60"></label>
+<button id="doWm">Add watermark</button>
+</div>
+
+<div class="panel" id="p-meme">
+<label>Top text <input type="text" id="memeTop" placeholder="TOP TEXT"></label>
+<label>Bottom text <input type="text" id="memeBot" placeholder="BOTTOM TEXT"></label>
+<button id="doMeme">Add text</button>
+</div>
+
+<div class="panel" id="p-blur">
+<p>Drag on the photo over a face or private detail, then apply.</p>
+<label>Style <select id="blurStyle"><option value="pixel">Pixelate</option><option value="blur">Blur</option><option value="black">Black box</option></select></label>
+<label>Strength <input type="range" id="blurStr" min="4" max="40" value="14"></label>
+<button id="doBlur">Apply to selection</button>
+<button class="ghost" id="clearSel2">Clear selection</button>
+</div>
+
+<div class="panel" id="p-adjust">
+<label>Brightness <input type="range" class="adj" id="aBright" min="40" max="180" value="100"></label>
+<label>Contrast <input type="range" class="adj" id="aContrast" min="40" max="180" value="100"></label>
+<label>Colour <input type="range" class="adj" id="aSat" min="0" max="220" value="100"></label>
+<div class="row">
+<button class="ghost filt" data-f="grayscale(1)">Black &amp; white</button>
+<button class="ghost filt" data-f="sepia(.7)">Sepia</button>
+<button class="ghost filt" data-f="invert(1)">Invert</button>
+<button id="doAdjust">Apply adjustments</button>
+</div>
+</div>
+
+<div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas><div id="sel"></div></div>
+
+<div class="row">
+<button id="download" disabled>Download PNG</button>
+<button id="undo" class="ghost" disabled>Undo</button>
+<button id="reset" class="ghost" disabled>Reset to original</button>
+</div>
+<p class="foot"><a href="https://rajeshdhakal.com.np/">Back to portfolio</a> · <a href="https://rajeshdhakal.com.np/paperwork-packet/">PDF tools</a></p>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d');
+let orig=null,origName='photo',origSize=0,undoStack=[],sel=null,dragStart=null,baseSnapshot=null,currentFile=null;
+
+function setMsg(t){$('msg').textContent=t;}
+function info(){
+  $('info').textContent=orig?('Size: '+cv.width+' × '+cv.height+' px · original file '+(origSize/1024).toFixed(0)+' KB'):'';
+  $('rw').value=cv.width;$('rh').value=cv.height;
+}
+function snapshot(){return cv.toDataURL('image/png');}
+function pushUndo(){undoStack.push(snapshot());if(undoStack.length>20)undoStack.shift();$('undo').disabled=false;}
+function drawFrom(src,w,h){
+  return new Promise(res=>{
+    const img=new Image();
+    img.onload=()=>{cv.width=w||img.naturalWidth;cv.height=h||img.naturalHeight;ctx.filter='none';ctx.drawImage(img,0,0,cv.width,cv.height);info();res();};
+    img.src=src;
+  });
+}
+async function loadFile(file){
+  if(!file)return;
+  currentFile=file;
+  origName=(file.name||'photo').replace(/\.[^.]+$/,'');
+  origSize=file.size;
+  const url=URL.createObjectURL(file);
+  await drawFrom(url);
+  orig=snapshot();undoStack=[];$('undo').disabled=true;
+  $('download').disabled=false;$('reset').disabled=false;
+  setMsg('Photo loaded. Pick a tool above.');
+}
+$('file').addEventListener('change',e=>loadFile(e.target.files[0]));
+const drop=$('drop');
+drop.addEventListener('click',e=>{if(e.target.tagName!=='LABEL'&&e.target.tagName!=='INPUT')$('file').click();});
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over');}));
+drop.addEventListener('drop',e=>loadFile(e.dataTransfer.files[0]));
+document.addEventListener('paste',e=>{
+  const item=[...(e.clipboardData||{}).items||[]].find(i=>i.type.startsWith('image/'));
+  if(item)loadFile(item.getAsFile());
+});
+
+$('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button.tab');if(!b)return;
+  document.querySelectorAll('button.tab').forEach(t=>t.classList.toggle('on',t===b));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
+  clearSelection();
+});
+
+function downloadBlob(blob,name){
+  const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+}
+function exportAs(type,quality,name){
+  // white backdrop for JPG so transparency does not turn black
+  let out=cv;
+  if(type==='image/jpeg'){
+    out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;
+    const o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,out.width,out.height);o.drawImage(cv,0,0);
+  }
+  out.toBlob(b=>{downloadBlob(b,name);setMsg('Downloaded '+name+' ('+(b.size/1024).toFixed(0)+' KB).');},type,quality);
+}
+$('download').addEventListener('click',()=>exportAs('image/png',undefined,origName+'-edited.png'));
+$('undo').addEventListener('click',async()=>{
+  const prev=undoStack.pop();if(!prev)return;
+  await drawFrom(prev);$('undo').disabled=!undoStack.length;setMsg('Undone.');
+});
+$('reset').addEventListener('click',async()=>{if(orig){pushUndo();await drawFrom(orig);setMsg('Back to original.');}});
+
+// Compress
+$('q').addEventListener('input',e=>$('qv').textContent=e.target.value);
+$('doCompress').addEventListener('click',()=>{
+  if(!orig)return setMsg('Upload a photo first.');
+  const maxw=parseInt($('maxw').value)||cv.width;
+  const scale=Math.min(1,maxw/cv.width);
+  const out=document.createElement('canvas');
+  out.width=Math.round(cv.width*scale);out.height=Math.round(cv.height*scale);
+  const o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,out.width,out.height);
+  o.drawImage(cv,0,0,out.width,out.height);
+  out.toBlob(b=>{
+    downloadBlob(b,origName+'-compressed.jpg');
+    setMsg('Compressed: '+(origSize/1024).toFixed(0)+' KB → '+(b.size/1024).toFixed(0)+' KB.');
+  },'image/jpeg',(+$('q').value)/100);
+});
+
+// Resize
+$('rw').addEventListener('input',()=>{if($('keep').checked&&cv.width)$('rh').value=Math.round($('rw').value*cv.height/cv.width);});
+$('rh').addEventListener('input',()=>{if($('keep').checked&&cv.height)$('rw').value=Math.round($('rh').value*cv.width/cv.height);});
+async function resizeTo(w,h){
+  if(!orig)return setMsg('Upload a photo first.');
+  pushUndo();const src=snapshot();await drawFrom(src,Math.max(1,Math.round(w)),Math.max(1,Math.round(h)));
+  setMsg('Resized to '+cv.width+' × '+cv.height+'.');
+}
+$('doResize').addEventListener('click',()=>resizeTo(+$('rw').value,+ $('rh').value));
+document.querySelectorAll('.pct').forEach(b=>b.addEventListener('click',()=>{
+  const p=+b.dataset.pct/100;resizeTo(cv.width*p,cv.height*p);
+}));
+
+// Selection (crop + blur)
+function canvasPos(e){
+  const r=cv.getBoundingClientRect();
+  return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height,
+          cx:e.clientX-r.left,cy:e.clientY-r.top,r};
+}
+cv.addEventListener('pointerdown',e=>{
+  if(!orig)return;
+  dragStart=canvasPos(e);sel=null;cv.setPointerCapture(e.pointerId);
+});
+cv.addEventListener('pointermove',e=>{
+  if(!dragStart)return;
+  const p=canvasPos(e),s=$('sel'),stage=$('stage').getBoundingClientRect(),r=cv.getBoundingClientRect();
+  const x=Math.min(dragStart.cx,p.cx),y=Math.min(dragStart.cy,p.cy);
+  const w=Math.abs(p.cx-dragStart.cx),h=Math.abs(p.cy-dragStart.cy);
+  s.style.display='block';
+  s.style.left=(r.left-stage.left+x)+'px';s.style.top=(r.top-stage.top+y)+'px';
+  s.style.width=w+'px';s.style.height=h+'px';
+  sel={x:Math.min(dragStart.x,p.x),y:Math.min(dragStart.y,p.y),
+       w:Math.abs(p.x-dragStart.x),h:Math.abs(p.y-dragStart.y)};
+});
+cv.addEventListener('pointerup',()=>{dragStart=null;if(sel&&(sel.w<8||sel.h<8))clearSelection();});
+function clearSelection(){sel=null;$('sel').style.display='none';}
+$('clearSel').addEventListener('click',clearSelection);
+$('clearSel2').addEventListener('click',clearSelection);
+
+$('doCrop').addEventListener('click',async()=>{
+  if(!sel)return setMsg('Drag on the photo to select an area first.');
+  pushUndo();
+  const out=document.createElement('canvas');
+  out.width=Math.round(sel.w);out.height=Math.round(sel.h);
+  out.getContext('2d').drawImage(cv,sel.x,sel.y,sel.w,sel.h,0,0,out.width,out.height);
+  await drawFrom(out.toDataURL('image/png'));
+  clearSelection();setMsg('Cropped to '+cv.width+' × '+cv.height+'.');
+});
+
+// Convert
+$('doConvert').addEventListener('click',()=>{
+  if(!orig)return setMsg('Upload a photo first.');
+  const type=$('fmt').value,ext=type.split('/')[1].replace('jpeg','jpg');
+  exportAs(type,(+$('cq').value)/100,origName+'.'+ext);
+});
+
+// Rotate & flip
+async function transform(fn,swap){
+  if(!orig)return setMsg('Upload a photo first.');
+  pushUndo();const src=snapshot();
+  const img=new Image();
+  await new Promise(r=>{img.onload=r;img.src=src;});
+  const w=swap?img.naturalHeight:img.naturalWidth,h=swap?img.naturalWidth:img.naturalHeight;
+  cv.width=w;cv.height=h;ctx.save();fn(w,h);ctx.drawImage(img,-img.naturalWidth/2,-img.naturalHeight/2);ctx.restore();info();
+}
+$('rotR').addEventListener('click',()=>transform((w,h)=>{ctx.translate(w/2,h/2);ctx.rotate(Math.PI/2);},true));
+$('rotL').addEventListener('click',()=>transform((w,h)=>{ctx.translate(w/2,h/2);ctx.rotate(-Math.PI/2);},true));
+$('flipH').addEventListener('click',()=>transform((w,h)=>{ctx.translate(w/2,h/2);ctx.scale(-1,1);},false));
+$('flipV').addEventListener('click',()=>transform((w,h)=>{ctx.translate(w/2,h/2);ctx.scale(1,-1);},false));
+
+// Watermark
+$('doWm').addEventListener('click',()=>{
+  if(!orig)return setMsg('Upload a photo first.');
+  pushUndo();
+  const size=+$('wmSize').value,pad=size*0.6;
+  ctx.save();
+  ctx.font='700 '+size+'px system-ui,sans-serif';
+  ctx.globalAlpha=(+$('wmOp').value)/100;
+  ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=6;
+  const pos=$('wmPos').value;
+  ctx.textAlign=pos.endsWith('r')?'right':pos==='c'?'center':'left';
+  ctx.textBaseline=pos.startsWith('t')?'top':pos==='c'?'middle':'bottom';
+  const x=pos.endsWith('r')?cv.width-pad:pos==='c'?cv.width/2:pad;
+  const y=pos.startsWith('t')?pad:pos==='c'?cv.height/2:cv.height-pad;
+  ctx.fillText($('wmText').value,x,y);
+  ctx.restore();setMsg('Watermark added.');
+});
+
+// Meme text
+$('doMeme').addEventListener('click',()=>{
+  if(!orig)return setMsg('Upload a photo first.');
+  pushUndo();
+  const size=Math.max(24,Math.round(cv.width/9));
+  ctx.save();
+  ctx.font='900 '+size+'px Impact, system-ui, sans-serif';
+  ctx.textAlign='center';ctx.fillStyle='#fff';
+  ctx.strokeStyle='#000';ctx.lineWidth=Math.max(3,size/12);
+  const top=$('memeTop').value.toUpperCase(),bot=$('memeBot').value.toUpperCase();
+  if(top){ctx.textBaseline='top';ctx.strokeText(top,cv.width/2,size*0.25,cv.width*0.94);ctx.fillText(top,cv.width/2,size*0.25,cv.width*0.94);}
+  if(bot){ctx.textBaseline='bottom';ctx.strokeText(bot,cv.width/2,cv.height-size*0.25,cv.width*0.94);ctx.fillText(bot,cv.width/2,cv.height-size*0.25,cv.width*0.94);}
+  ctx.restore();setMsg('Text added.');
+});
+
+// Blur / pixelate
+$('doBlur').addEventListener('click',()=>{
+  if(!sel)return setMsg('Drag on the photo over the area first.');
+  pushUndo();
+  const style=$('blurStyle').value,str=+$('blurStr').value;
+  const x=Math.round(sel.x),y=Math.round(sel.y),w=Math.round(sel.w),h=Math.round(sel.h);
+  if(style==='black'){ctx.fillStyle='#000';ctx.fillRect(x,y,w,h);}
+  else if(style==='pixel'){
+    const tw=Math.max(1,Math.round(w/str)),th=Math.max(1,Math.round(h/str));
+    const tmp=document.createElement('canvas');tmp.width=tw;tmp.height=th;
+    tmp.getContext('2d').drawImage(cv,x,y,w,h,0,0,tw,th);
+    ctx.save();ctx.imageSmoothingEnabled=false;ctx.drawImage(tmp,0,0,tw,th,x,y,w,h);ctx.restore();
+  }else{
+    const tmp=document.createElement('canvas');tmp.width=w;tmp.height=h;
+    const t=tmp.getContext('2d');t.filter='blur('+str+'px)';t.drawImage(cv,x,y,w,h,0,0,w,h);
+    ctx.save();ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip();ctx.drawImage(tmp,x,y);ctx.restore();
+  }
+  clearSelection();setMsg('Area hidden.');
+});
+
+// Photo editor adjustments (live preview, apply to keep)
+function adjFilter(){
+  return 'brightness('+$('aBright').value+'%) contrast('+$('aContrast').value+'%) saturate('+$('aSat').value+'%)';
+}
+document.querySelectorAll('.adj').forEach(s=>s.addEventListener('input',()=>{
+  if(!baseSnapshot)baseSnapshot=snapshot();
+  const img=new Image();
+  img.onload=()=>{ctx.filter=adjFilter();ctx.drawImage(img,0,0,cv.width,cv.height);ctx.filter='none';};
+  img.src=baseSnapshot;
+}));
+document.querySelectorAll('.filt').forEach(b=>b.addEventListener('click',()=>{
+  if(!orig)return setMsg('Upload a photo first.');
+  pushUndo();baseSnapshot=null;
+  const src=snapshot(),img=new Image();
+  img.onload=()=>{ctx.filter=b.dataset.f;ctx.drawImage(img,0,0,cv.width,cv.height);ctx.filter='none';setMsg('Filter applied.');};
+  img.src=src;
+}));
+$('doAdjust').addEventListener('click',()=>{
+  if(!baseSnapshot)return setMsg('Move a slider first.');
+  undoStack.push(baseSnapshot);$('undo').disabled=false;
+  baseSnapshot=null;setMsg('Adjustments applied.');
+});
+</script>
+<script type="module">
+const $b=id=>document.getElementById(id);
+let bgBusy=false,bgBackdrop='transparent',bgResultUrl=null;
+async function removeWithModel(file){
+  const mod=await import('https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.7.0/+esm');
+  const removeBackground=mod.default||mod.removeBackground;
+  if(!removeBackground)throw new Error('model library did not load');
+  return await removeBackground(file,{model:'isnet_quint8',output:{format:'image/png',type:'foreground'},
+    progress:(key,current,total)=>{if(total>0){const bar=$b('bgBar');bar.style.display='block';bar.value=Math.round(current/total*100);setMsg('Downloading removal model (first time only)… '+Math.round(current/total*100)+'%');}}});
+}
+async function removeWithFloodFill(file,tolerance=42){
+  const bmp=await createImageBitmap(file);
+  const scale=Math.min(1,1600/Math.max(bmp.width,bmp.height));
+  const w=Math.round(bmp.width*scale),h=Math.round(bmp.height*scale);
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.drawImage(bmp,0,0,w,h);
+  const img=x.getImageData(0,0,w,h),px=img.data;
+  const corners=[[2,2],[w-3,2],[2,h-3],[w-3,h-3]];let tr=0,tg=0,tb=0;
+  for(const cc of corners){const i=(cc[1]*w+cc[0])*4;tr+=px[i];tg+=px[i+1];tb+=px[i+2];}
+  tr/=4;tg/=4;tb/=4;
+  const seen=new Uint8Array(w*h),stack=[];
+  for(let i=0;i<w;i++)stack.push(i,(h-1)*w+i);
+  for(let i=0;i<h;i++)stack.push(i*w,i*w+w-1);
+  const soft=tolerance*3,hard=soft*0.55;
+  while(stack.length){
+    const p=stack.pop();if(seen[p])continue;seen[p]=1;
+    const i=p*4,d=Math.abs(px[i]-tr)+Math.abs(px[i+1]-tg)+Math.abs(px[i+2]-tb);
+    if(d>soft)continue;
+    px[i+3]=d<=hard?0:Math.round(255*(d-hard)/(soft-hard));
+    const pxX=p%w,pxY=(p/w)|0;
+    if(pxX>0)stack.push(p-1);if(pxX<w-1)stack.push(p+1);
+    if(pxY>0)stack.push(p-w);if(pxY<h-1)stack.push(p+w);
+  }
+  x.putImageData(img,0,0);
+  return await new Promise(r=>c.toBlob(r,'image/png'));
+}
+$b('doBg').addEventListener('click',async()=>{
+  if(bgBusy)return;
+  if(!currentFile&&!orig)return setMsg('Upload a photo first.');
+  bgBusy=true;$b('doBg').disabled=true;setMsg('Removing background…');
+  try{
+    const file=currentFile||await (await fetch(snapshot())).blob();
+    let blob;
+    try{blob=await removeWithModel(file);}
+    catch(err){console.warn('Model removal failed, using flood fill',err);setMsg('Model could not load, using plain-background removal instead…');blob=await removeWithFloodFill(file);}
+    pushUndo();
+    bgResultUrl=URL.createObjectURL(blob);
+    await drawFrom(bgResultUrl);
+    $b('bgSwatches').hidden=false;
+    setMsg('Background removed. Download the PNG below, pick a backdrop, or keep editing.');
+  }catch(err){
+    console.error(err);setMsg('Sorry, that photo could not be processed. Try a JPG or PNG photo.');
+  }
+  $b('bgBar').style.display='none';$b('doBg').disabled=false;bgBusy=false;
+});
+$b('bgSwatches').addEventListener('click',async e=>{
+  const bg=e.target.dataset&&e.target.dataset.bg;if(!bg||!bgResultUrl)return;
+  if(bg===bgBackdrop)return;
+  // redraw cutout over chosen backdrop (transparent restores cutout)
+  const img=new Image();
+  await new Promise(r=>{img.onload=r;img.src=bgResultUrl;});
+  pushUndo();
+  cv.width=img.naturalWidth;cv.height=img.naturalHeight;
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(bg!=='transparent'){ctx.fillStyle=bg;ctx.fillRect(0,0,cv.width,cv.height);}
+  ctx.drawImage(img,0,0);bgBackdrop=bg;info();
+  setMsg(bg==='transparent'?'Transparent backdrop.':'Backdrop added.');
+});
+</script></body></html>

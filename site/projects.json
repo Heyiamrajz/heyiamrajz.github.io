@@ -18,21 +18,12 @@
     "group": "featured"
   },
   {
-    "name": "bg-remove-studio",
-    "title": "BG Remove Studio",
-    "category": "Tools",
-    "icon": "BG",
-    "description": "Remove a photo background automatically in your browser.",
-    "url": "https://rajeshdhakal.com.np/paperwork-packet/bg-remove.html",
-    "group": "featured"
-  },
-  {
     "name": "image-tools",
     "title": "Image Tools",
     "category": "Tools",
     "icon": "IMG",
-    "description": "Compress, resize, crop, convert and edit photos in your browser.",
-    "url": "https://rajeshdhakal.com.np/paperwork-packet/image-tools.html",
+    "description": "Remove backgrounds, compress, resize, crop, convert and edit photos in your browser.",
+    "url": "https://rajeshdhakal.com.np/image-tools.html",
     "group": "featured"
   },
   {

@@ -451,19 +451,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
         </span>
         <span class="go">↗</span>
       </a>
-      <a class="row" href="https://rajeshdhakal.com.np/paperwork-packet/bg-remove.html" target="_blank" rel="noopener">
+      <a class="row" href="https://rajeshdhakal.com.np/image-tools.html" target="_blank" rel="noopener">
         <span class="idx">/04</span>
         <span>
-          <h3>BG Remove Studio <span class="cat">· Photo tool</span></h3>
-          <p>Remove a photo background automatically in the browser. Files stay on your device.</p>
-        </span>
-        <span class="go">↗</span>
-      </a>
-      <a class="row" href="https://rajeshdhakal.com.np/paperwork-packet/image-tools.html" target="_blank" rel="noopener">
-        <span class="idx">/05</span>
-        <span>
           <h3>Image Tools <span class="cat">· Photo tools</span></h3>
-          <p>Compress, resize, crop, convert and edit photos in the browser. Files stay on your device.</p>
+          <p>Remove backgrounds, compress, resize, crop, convert and edit photos in the browser. Files stay on your device.</p>
         </span>
         <span class="go">↗</span>
       </a>
@@ -516,7 +508,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
       <div class="pillar">
         <span class="no">03 / BUILDING</span>
         <h3>Building</h3>
-        <p>Paperwork Packet, BG Remove Studio, Suomi Opettaja, and tools I use at work.</p>
+        <p>Paperwork Packet, Image Tools, Suomi Opettaja, and tools I use at work.</p>
         <ul>
           <li>JavaScript, HTML &amp; CSS, Python</li>
           <li>Supabase, Git &amp; GitHub Actions</li>
@@ -669,8 +661,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px}
 var PROJECTS = [
   {title:"Suomi Opettaja", icon:"FI", cls:"", kind:"Learning", desc:"Finnish lessons from A0 to B2, with grammar explained in Nepali.", url:"https://heyiamrajz.github.io/suomi-path/"},
   {title:"Paperwork Packet", icon:"PDF", cls:"b", kind:"Tools", desc:"Merge, convert and edit PDFs in your browser.", url:"https://rajeshdhakal.com.np/paperwork-packet/"},
-  {title:"BG Remove Studio", icon:"BG", cls:"p", kind:"Tools", desc:"Remove a photo background automatically in your browser.", url:"https://rajeshdhakal.com.np/paperwork-packet/bg-remove.html"},
-  {title:"Image Tools", icon:"IMG", cls:"p", kind:"Tools", desc:"Compress, resize, crop, convert and edit photos in your browser.", url:"https://rajeshdhakal.com.np/paperwork-packet/image-tools.html"},
+  {title:"Image Tools", icon:"IMG", cls:"p", kind:"Tools", desc:"Remove backgrounds, compress, resize, crop, convert and edit photos in your browser.", url:"https://rajeshdhakal.com.np/image-tools.html"},
   {title:"Café Recipe Costing", icon:"€", cls:"o", kind:"Tools", desc:"Recipe and per-serving costs for café menus.", url:"https://heyiamrajz.github.io/cafe-recipe-costing/"},
   {title:"Production Counter", icon:"TR", cls:"", kind:"Work", desc:"I use this at work to track salmon production counts.", url:"https://heyiamrajz.github.io/Tracker/"}
 ];
@@ -742,6 +733,9 @@ document.querySelectorAll("[data-count]").forEach(function(el){
   }
   requestAnimationFrame(step);
 });
+</script>
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('/app.js', {scope:'/'}).catch(function(){}); }
 </script>
 </body>
 </html>
