@@ -1,74 +1,123 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Free image tools by Rajesh Dhakal. Remove backgrounds, compress, resize, crop and edit photos in your browser. Files stay on your device.">
+<link rel="icon" href="data:,">
 <title>Image Tools — Rajesh Dhakal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-:root{--bg:#07231b;--panel:#0d3529;--line:#26503f;--ink:#eef5ec;--dim:#b9cec0;--lime:#c8f169;--dark:#081410}
-body{font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#14532d55,transparent),var(--bg);color:var(--ink);margin:0;padding:28px 20px 48px}
-.wrap{max-width:1040px;margin:auto}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.brand{font-weight:800;letter-spacing:.04em;color:var(--ink);text-decoration:none}
-.brand span{color:var(--lime)}
-h1{font-size:clamp(34px,6vw,54px);margin:26px 0 8px;letter-spacing:-.02em}
-h1 em{color:var(--lime);font-style:normal}
-.lead{color:var(--dim);line-height:1.6;max-width:640px;margin:0 0 22px}
-button,label.btn{background:var(--lime);color:var(--dark);border:0;padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;display:inline-block;margin:4px 4px 4px 0;font-size:14px;transition:transform .12s,opacity .12s}
-button:hover,label.btn:hover{transform:translateY(-1px)}
+:root{--ink:#081410;--pine:#0a2e24;--pine2:#0e3d30;--paper:#edf2ec;--dim:#c9d6cb;--lime:#c8f169;--marigold:#ff8a2a;--line:rgba(237,242,236,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--ink);color:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--lime);color:var(--ink)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:auto;padding:0 clamp(20px,5vw,56px)}
+nav{position:sticky;top:0;z-index:50;background:rgba(8,20,16,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:16px}
+.logo{font-weight:900;font-size:22px;letter-spacing:-.02em;text-decoration:none;display:flex;gap:10px;align-items:center}
+.logo .dot{width:11px;height:11px;border-radius:50%;background:var(--marigold)}
+.nav-links{display:flex;gap:6px}
+.nav-links a{text-decoration:none;font-size:14px;font-weight:600;color:var(--dim);padding:10px 14px;border-radius:999px}
+.nav-links a:hover{color:var(--ink);background:var(--lime)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 520px at 88% -10%,rgba(200,241,105,.16),transparent 60%),radial-gradient(700px 500px at -10% 110%,rgba(255,138,42,.13),transparent 60%),linear-gradient(160deg,var(--pine2),var(--pine) 55%,var(--ink))}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:72px 72px;opacity:.35;mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 90% 80% at 50% 20%,#000 30%,transparent 100%)}
+.hero-in{position:relative;padding:clamp(48px,8vw,96px) 0 clamp(36px,6vw,64px)}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.pill{display:inline-flex;gap:9px;align-items:center;font-family:"IBM Plex Mono",monospace;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:9px 16px;color:var(--dim);background:rgba(8,20,16,.35)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.badge-spin{width:118px;height:118px;flex:none;animation:spin 22s linear infinite}
+.badge-spin text{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.24em;fill:var(--dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:680px){.badge-spin{display:none}}
+h1{margin-top:30px;font-weight:900;line-height:.92;letter-spacing:-.03em;font-size:clamp(56px,12vw,160px);font-stretch:112%;text-transform:uppercase}
+h1 .row2{display:block;color:transparent;-webkit-text-stroke:2px var(--paper)}
+h1 .row2 .fill{color:var(--lime);-webkit-text-stroke:0}
+.lead{margin-top:28px;font-size:clamp(18px,2.4vw,24px);line-height:1.45;color:var(--dim);max-width:640px;font-weight:500}
+.lead strong{color:var(--paper)} .lead .hl{color:var(--marigold);font-weight:800}
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:rgba(8,20,16,.4)}
+.marquee-track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.marquee span{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;padding:15px 0;color:var(--dim);white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:clamp(36px,6vw,64px) 0}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;border:1px solid var(--line);border-radius:20px;padding:26px;min-height:210px;background:linear-gradient(160deg,rgba(14,61,48,.55),rgba(8,20,16,.2));transition:transform .18s,background .18s,color .18s}
+.card:hover{transform:translateY(-4px);background:var(--lime);color:var(--ink)}
+.card:hover .card-desc,.card:hover .num{color:rgba(8,20,16,.7)}
+.card.wide{grid-column:span 2;background:var(--lime);color:var(--ink)}
+.card.wide .card-desc,.card.wide .num{color:rgba(8,20,16,.7)}
+.card.wide:hover{background:var(--marigold)}
+.num{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.2em;color:var(--marigold)}
+.card-title{font-size:clamp(26px,3.4vw,38px);font-weight:900;letter-spacing:-.02em;line-height:1;text-transform:uppercase}
+.card-desc{color:var(--dim);line-height:1.5;font-weight:500}
+.arrow{margin-top:auto;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.card.wide{grid-column:span 1}.card{min-height:0}}
+/* tool view */
+.tool-head{padding:clamp(36px,6vw,64px) 0 8px}
+.back{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:11px 18px;color:var(--dim)}
+.back:hover{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--marigold);margin-top:34px}
+h2{font-weight:900;line-height:.95;letter-spacing:-.03em;font-size:clamp(44px,9vw,110px);font-stretch:112%;text-transform:uppercase;margin-top:10px}
+.tool-desc{margin-top:18px;font-size:clamp(17px,2.2vw,22px);color:var(--dim);font-weight:500;max-width:620px;line-height:1.45}
+.work{padding:28px 0 64px}
+button,label.btn{background:var(--lime);color:var(--ink);border:0;padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer;display:inline-block;margin:4px 4px 4px 0;font-size:14.5px;font-family:inherit;transition:transform .12s,background .12s}
+button:hover,label.btn:hover{transform:translateY(-1px);background:var(--marigold)}
 button:disabled{opacity:.4;cursor:not-allowed;transform:none}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button.ghost{background:transparent;color:var(--paper);border:1px solid var(--line)}
+button.ghost:hover{border-color:var(--lime);color:var(--lime);background:transparent}
 input[type=file]{display:none}
-input[type=number],input[type=text],select{background:#0a2c21;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px;width:110px}
+input[type=number],input[type=text],select{background:#0a2c21;color:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px;width:110px;font-family:inherit}
 input[type=text]{width:220px}
 input[type=range]{accent-color:var(--lime)}
-label{color:var(--dim);margin-right:12px;display:inline-block;margin-bottom:10px}
+label{color:var(--dim);margin-right:12px;display:inline-block;margin-bottom:10px;font-weight:500}
 .row{margin:12px 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.drop{border:2px dashed var(--line);border-radius:20px;padding:34px 24px;text-align:center;color:var(--dim);cursor:pointer;background:#0a2c2188;transition:border-color .15s,background .15s}
+.drop{border:2px dashed rgba(200,241,105,.45);border-radius:20px;padding:38px 24px;text-align:center;color:var(--dim);cursor:pointer;background:rgba(10,44,33,.5);transition:border-color .15s,background .15s}
 .drop.over{border-color:var(--lime);background:#0f3d2f}
-.drop strong{color:var(--ink);display:block;font-size:18px;margin-bottom:6px}
-#msg{font-weight:650;margin:16px 0 2px}
-#info{color:var(--dim);margin:0}
-.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
-button.tab{background:#0d3529;color:var(--ink);border:1px solid var(--line);margin:0;padding:10px 16px}
-button.tab.on{background:var(--lime);color:var(--dark);border-color:var(--lime)}
-button.tab.hero{border-color:var(--lime)}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0;display:none}
+.drop strong{color:var(--paper);display:block;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:6px}
+#msg{font-weight:700;margin:18px 0 2px;font-size:17px}
+#info{color:var(--dim);font-family:"IBM Plex Mono",monospace;font-size:13px}
+.panel{border:1px solid var(--line);border-radius:20px;padding:24px;margin:16px 0;display:none;background:linear-gradient(160deg,rgba(14,61,48,.5),rgba(8,20,16,.15))}
 .panel.on{display:block}
-.panel p{color:var(--dim);line-height:1.55}
-.stage{position:relative;margin-top:16px;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/24px 24px;border-radius:16px;overflow:hidden;text-align:center;border:1px solid var(--line)}
+.panel p{color:var(--dim);line-height:1.55;margin:8px 0}
+.mono-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--marigold);margin:22px 0 6px}
+#bgEdit{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
+.stage{position:relative;margin-top:16px;background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/24px 24px;border-radius:20px;overflow:hidden;text-align:center;border:1px solid var(--line)}
 canvas#cv{max-width:100%;display:block;margin:auto;touch-action:none}
 #sel{position:absolute;border:2px dashed var(--lime);background:rgba(200,241,105,.18);display:none;pointer-events:none}
-a{color:var(--lime)}
 progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10px 0}
 .swatches button{width:38px;height:38px;border-radius:50%;padding:0;border:2px solid var(--line)}
-.foot{margin-top:26px;color:var(--dim)}
-@media(max-width:640px){body{padding:20px 14px 40px}button.tab{padding:9px 13px;font-size:13px}}
-</style></head><body><div class="wrap">
-<div class="top"><a class="brand" href="https://rajeshdhakal.com.np/">RAJESH <span>DHAKAL</span></a><a href="https://rajeshdhakal.com.np/paperwork-packet/">PDF tools</a></div>
-<h1>Image <em>Tools</em></h1>
-<p class="lead">Remove backgrounds, compress, resize, crop, convert and edit photos right in your browser. No account, no upload. Files stay on your device.</p>
+.foot{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--dim);display:flex;gap:18px;flex-wrap:wrap;font-family:"IBM Plex Mono",monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.foot a{text-decoration:none} .foot a:hover{color:var(--lime)}
+@media(prefers-reduced-motion:reduce){.badge-spin,.marquee-track{animation:none}}
+</style></head><body>
+<nav><div class="wrap nav-in"><a class="logo" href="https://rajeshdhakal.com.np/"><span class="dot"></span>Rajesh Dhakal</a>
+<div class="nav-links"><a href="#/">Image tools</a><a href="https://rajeshdhakal.com.np/paperwork-packet/">PDF tools</a><a href="https://rajeshdhakal.com.np/">Portfolio</a></div></div></nav>
 
-<div class="drop" id="drop">
-<strong>Drop a photo here</strong><p style="margin:0 0 14px">or paste one from your clipboard</p>
-<label class="btn">Upload photo<input type="file" id="file" accept="image/*"></label>
+<main id="homeView">
+<header class="hero"><div class="wrap hero-in">
+<div class="hero-top"><span class="pill"><i></i>Free ✦ No account ✦ No upload</span>
+<svg class="badge-spin" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text><textPath href="#circ">RAJESH DHAKAL ✦ KATHMANDU ESPOO ✦</textPath></text><text x="60" y="66" text-anchor="middle" style="font-size:16px;fill:var(--marigold)">✦</text></svg></div>
+<h1>Image<span class="row2">To<span class="fill">ols</span></span></h1>
+<p class="lead">Pick a tool. <strong>Your photo never leaves this device.</strong> Everything runs in your browser, <span class="hl">free</span>, with nothing to install.</p>
 </div>
-<p id="msg">No photo yet.</p>
-<p id="info" style="margin:0"></p>
+<div class="marquee"><div class="marquee-track"><span>Remove background ✦ Compress ✦ Resize ✦ Crop ✦ Convert ✦ Watermark ✦ Blur ✦ Files stay on your device ✦&nbsp;</span><span>Remove background ✦ Compress ✦ Resize ✦ Crop ✦ Convert ✦ Watermark ✦ Blur ✦ Files stay on your device ✦&nbsp;</span></div></div>
+</header>
+<div class="wrap"><div class="grid"><a class="card wide" href="#/bg"><span class="num">01</span><span class="card-title">Remove background</span><span class="card-desc">Cut the subject out. Backdrop, text and look edits included.</span><span class="arrow">Open →</span></a><a class="card" href="#/compress"><span class="num">02</span><span class="card-title">Compress</span><span class="card-desc">Make the file smaller for sharing and uploads.</span><span class="arrow">Open →</span></a><a class="card" href="#/resize"><span class="num">03</span><span class="card-title">Resize</span><span class="card-desc">Exact pixels or a quick percentage.</span><span class="arrow">Open →</span></a><a class="card" href="#/crop"><span class="num">04</span><span class="card-title">Crop</span><span class="card-desc">Drag, select, keep only what matters.</span><span class="arrow">Open →</span></a><a class="card" href="#/convert"><span class="num">05</span><span class="card-title">Convert</span><span class="card-desc">JPG, PNG or WebP, your pick.</span><span class="arrow">Open →</span></a><a class="card" href="#/rotate"><span class="num">06</span><span class="card-title">Rotate and flip</span><span class="card-desc">Straighten it or mirror it.</span><span class="arrow">Open →</span></a><a class="card" href="#/watermark"><span class="num">07</span><span class="card-title">Watermark</span><span class="card-desc">Your name on your photo.</span><span class="arrow">Open →</span></a><a class="card" href="#/meme"><span class="num">08</span><span class="card-title">Text</span><span class="card-desc">Big words, top and bottom.</span><span class="arrow">Open →</span></a><a class="card" href="#/blur"><span class="num">09</span><span class="card-title">Blur</span><span class="card-desc">Hide faces and private details.</span><span class="arrow">Open →</span></a><a class="card" href="#/adjust"><span class="num">10</span><span class="card-title">Photo editor</span><span class="card-desc">Brightness, contrast, colour and filters.</span><span class="arrow">Open →</span></a></div></div>
+</main>
 
-<div class="tools" id="tabs">
-<button class="tab hero on" data-p="bg">Remove background</button>
-<button class="tab" data-p="compress">Compress</button>
-<button class="tab" data-p="resize">Resize</button>
-<button class="tab" data-p="crop">Crop</button>
-<button class="tab" data-p="convert">Convert</button>
-<button class="tab" data-p="rotate">Rotate &amp; flip</button>
-<button class="tab" data-p="watermark">Watermark</button>
-<button class="tab" data-p="meme">Text / meme</button>
-<button class="tab" data-p="blur">Blur / pixelate</button>
-<button class="tab" data-p="adjust">Photo editor</button>
+<main id="toolView" hidden>
+<div class="wrap tool-head">
+<a class="back" href="#/">← All tools</a>
+<p class="kicker" id="toolKicker">Tool</p>
+<h2 id="toolTitle">Tool</h2>
+<p class="tool-desc" id="toolDesc"></p>
 </div>
-
-<div class="panel on" id="p-bg">
+<div class="wrap work">
+<div class="drop" id="drop"><strong>Drop a photo here</strong><p style="margin:0 0 14px">or paste one from your clipboard</p>
+<label class="btn">Upload photo<input type="file" id="file" accept="image/*"></label></div>
+<p id="msg">No photo yet.</p><p id="info"></p>
+<div class="panel" id="p-bg">
 <p>Upload a photo and remove its background automatically. The first photo takes a little longer while the removal model downloads once. The result appears below, ready to edit further or download as PNG.</p>
 <button id="doBg">Remove background</button>
 <progress id="bgBar" max="100" value="0"></progress>
@@ -80,8 +129,25 @@ progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10p
 <button type="button" data-bg="#c8f169" title="Lime" style="background:#c8f169"></button>
 <button type="button" data-bg="#0a2e24" title="Green" style="background:#0a2e24"></button>
 </div>
-</div>
 
+<div id="bgEdit" hidden>
+<p class="mono-label">Edit the cutout</p>
+<div class="row">
+<input type="text" id="bgText" placeholder="Add text">
+<button id="bgAddText" class="ghost">Add text</button>
+<button id="bgCrop" class="ghost">Crop to selection</button>
+<button id="bgRotate" class="ghost">Rotate</button>
+<button id="bgFlip" class="ghost">Flip</button>
+</div>
+<div class="row">
+<label>Brightness <input type="range" id="bgBright" min="40" max="180" value="100"></label>
+<label>Contrast <input type="range" id="bgContrast" min="40" max="180" value="100"></label>
+<label>Colour <input type="range" id="bgSat" min="0" max="220" value="100"></label>
+<button id="bgAdjust" class="ghost">Apply look</button>
+</div>
+<p>Drag on the photo to select an area, then crop. Backdrop, text and look all stay in this view.</p>
+</div>
+</div>
 <div class="panel" id="p-compress">
 <label>Quality <input type="range" id="q" min="10" max="100" value="75"> <span id="qv">75</span>%</label>
 <label>Max width <input type="number" id="maxw" placeholder="original"></label>
@@ -148,16 +214,18 @@ progress{width:100%;height:10px;display:none;accent-color:var(--lime);margin:10p
 </div>
 </div>
 
-<div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas><div id="sel"></div></div>
 
+<div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas><div id="sel"></div></div>
 <div class="row">
 <button id="download" disabled>Download PNG</button>
 <button id="undo" class="ghost" disabled>Undo</button>
 <button id="reset" class="ghost" disabled>Reset to original</button>
+<a class="back" href="#/" style="margin-left:auto">← All tools</a>
 </div>
-<p class="foot"><a href="https://rajeshdhakal.com.np/">Back to portfolio</a> · <a href="https://rajeshdhakal.com.np/paperwork-packet/">PDF tools</a></p>
 </div>
+</main>
 
+<footer class="wrap foot"><a href="https://rajeshdhakal.com.np/">Portfolio</a><a href="https://rajeshdhakal.com.np/paperwork-packet/">PDF tools</a><span>Files stay on your device</span></footer>
 <script>
 const $=id=>document.getElementById(id);
 const cv=$('cv'),ctx=cv.getContext('2d');
@@ -186,7 +254,7 @@ async function loadFile(file){
   await drawFrom(url);
   orig=snapshot();undoStack=[];$('undo').disabled=true;
   $('download').disabled=false;$('reset').disabled=false;
-  setMsg('Photo loaded. Pick a tool above.');
+  setMsg('Photo loaded.');document.body.classList.add('has-photo');
 }
 $('file').addEventListener('change',e=>loadFile(e.target.files[0]));
 const drop=$('drop');
@@ -199,12 +267,6 @@ document.addEventListener('paste',e=>{
   if(item)loadFile(item.getAsFile());
 });
 
-$('tabs').addEventListener('click',e=>{
-  const b=e.target.closest('button.tab');if(!b)return;
-  document.querySelectorAll('button.tab').forEach(t=>t.classList.toggle('on',t===b));
-  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
-  clearSelection();
-});
 
 function downloadBlob(blob,name){
   const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(blob);a.click();
@@ -387,6 +449,55 @@ $('doAdjust').addEventListener('click',()=>{
   undoStack.push(baseSnapshot);$('undo').disabled=false;
   baseSnapshot=null;setMsg('Adjustments applied.');
 });
+
+// BG cutout quick edit (inside BG view)
+let bgBase=null;
+function bgFilter(){return 'brightness('+$('bgBright').value+'%) contrast('+$('bgContrast').value+'%) saturate('+$('bgSat').value+'%)';}
+['bgBright','bgContrast','bgSat'].forEach(id=>$(id).addEventListener('input',()=>{
+  if(!bgBase)bgBase=snapshot();
+  const img=new Image();img.onload=()=>{ctx.filter=bgFilter();ctx.drawImage(img,0,0,cv.width,cv.height);ctx.filter='none';};img.src=bgBase;
+}));
+$('bgAdjust').addEventListener('click',()=>{if(!bgBase)return setMsg('Move a slider first.');undoStack.push(bgBase);$('undo').disabled=false;bgBase=null;setMsg('Look applied.');});
+$('bgAddText').addEventListener('click',()=>{
+  const t=$('bgText').value.trim();if(!t)return setMsg('Write some text first.');
+  pushUndo();bgBase=null;
+  const size=Math.max(28,Math.round(cv.width/12));
+  ctx.save();ctx.font='900 '+size+'px Archivo, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='bottom';
+  ctx.fillStyle='#c8f169';ctx.shadowColor='rgba(8,20,16,.8)';ctx.shadowBlur=8;
+  ctx.fillText(t,cv.width/2,cv.height-size*0.4,cv.width*0.94);ctx.restore();setMsg('Text added.');
+});
+$('bgCrop').addEventListener('click',()=>$('doCrop').click());
+$('bgRotate').addEventListener('click',()=>{bgBase=null;$('rotR').click();});
+$('bgFlip').addEventListener('click',()=>{bgBase=null;$('flipH').click();});
+
+// Hash routing: home grid <-> separate tool view
+const TOOLS={bg:['Remove background','Cut the subject out. Backdrop, text and look edits included.'],
+compress:['Compress','Make the file smaller for sharing and uploads.'],
+resize:['Resize','Exact pixels or a quick percentage.'],
+crop:['Crop','Drag, select, keep only what matters.'],
+convert:['Convert','JPG, PNG or WebP, your pick.'],
+rotate:['Rotate and flip','Straighten it or mirror it.'],
+watermark:['Watermark','Your name on your photo.'],
+meme:['Text','Big words, top and bottom.'],
+blur:['Blur','Hide faces and private details.'],
+adjust:['Photo editor','Brightness, contrast, colour and filters.']};
+function route(){
+  const m=location.hash.match(/^#\/(\w+)/);
+  const key=m&&TOOLS[m[1]]?m[1]:null;
+  document.getElementById('homeView').hidden=!!key;
+  document.getElementById('toolView').hidden=!key;
+  if(key){
+    document.getElementById('toolKicker').textContent='Tool '+String(Object.keys(TOOLS).indexOf(key)+1).padStart(2,'0')+' / '+Object.keys(TOOLS).length;
+    document.getElementById('toolTitle').textContent=TOOLS[key][0];
+    document.getElementById('toolDesc').textContent=TOOLS[key][1];
+    document.title=TOOLS[key][0]+' — Image Tools';
+    document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+key));
+    clearSelection();
+  }else{document.title='Image Tools — Rajesh Dhakal';}
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
 </script>
 <script type="module">
 const $b=id=>document.getElementById(id);
@@ -438,7 +549,7 @@ $b('doBg').addEventListener('click',async()=>{
     bgResultUrl=URL.createObjectURL(blob);
     await drawFrom(bgResultUrl);
     $b('bgSwatches').hidden=false;
-    setMsg('Background removed. Download the PNG below, pick a backdrop, or keep editing.');
+    setMsg('Background removed. Edit the cutout right here, then download.');document.getElementById('bgEdit').hidden=false;
   }catch(err){
     console.error(err);setMsg('Sorry, that photo could not be processed. Try a JPG or PNG photo.');
   }
@@ -458,3 +569,5 @@ $b('bgSwatches').addEventListener('click',async e=>{
   setMsg(bg==='transparent'?'Transparent backdrop.':'Backdrop added.');
 });
 </script></body></html>
+
+</body></html>
