@@ -24,8 +24,9 @@ h1{font-size:clamp(32px,6vw,56px);line-height:1.04;letter-spacing:-.03em;margin:
 .searchbox{max-width:560px;margin:0 auto}.searchbox input{width:100%;padding:15px 18px;border-radius:14px;border:2px solid var(--line);background:var(--surface);font-size:16px;outline:none}.searchbox input:focus{border-color:var(--red)}
 .hero-stats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0 4px}.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px 16px;font-weight:700;font-size:14px}.stat b{color:var(--red)}
 .group{margin:34px 0 0}.group h2{font-size:21px;letter-spacing:-.01em;margin:0 0 4px;text-transform:none}.group .gdesc{color:var(--muted);margin:0 0 14px;font-size:14.5px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px;padding-bottom:8px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s;min-height:132px}
+.grid{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:8px}
+.card{flex:1 1 200px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s;min-height:132px}
+@media(max-width:560px){.card{flex-basis:150px}}
 .card:hover{border-color:var(--red);transform:translateY(-2px);box-shadow:var(--shadow)}
 .num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--red);font-weight:700;letter-spacing:.12em}
 .card-title{font-size:18px;font-weight:800;letter-spacing:-.01em}.card-desc{color:var(--muted);line-height:1.45;font-size:14.5px}.arrow{margin-top:auto;color:var(--red);font-weight:800;font-size:13.5px}
