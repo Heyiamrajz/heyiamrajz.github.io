@@ -81,7 +81,7 @@ progress{width:100%;height:10px;display:none;accent-color:var(--red);margin:10px
 <a class="card" href="#/convert" data-name="convert jpg png webp format"><span class="num">09</span><span class="card-title">Convert</span><span class="card-desc">JPG, PNG or WebP, your pick.</span><span class="arrow">Open tool →</span></a>
 <a class="card" href="#/rotate" data-name="rotate flip mirror straighten"><span class="num">10</span><span class="card-title">Rotate and flip</span><span class="card-desc">Straighten it or mirror it.</span><span class="arrow">Open tool →</span></a>
 </div></section>
-<p class="note"><b>Private by design.</b> Photos are processed in your browser and are not uploaded to a server. Background removal downloads its model once, then works on your device.</p>
+<p class="note"><b>Private by design.</b> Photos are processed in your browser and are not uploaded to a server. The first background removal takes a little longer. After that it works on your device.</p>
 </div>
 </main>
 
@@ -97,7 +97,7 @@ progress{width:100%;height:10px;display:none;accent-color:var(--red);margin:10px
 <label class="btn">Upload photo<input type="file" id="file" accept="image/*"></label></div>
 <p id="msg">No photo yet.</p><p id="info"></p>
 <div class="panel" id="p-bg">
-<p>Upload a photo and remove its background automatically. The first photo takes a little longer while the removal model downloads once. The result appears below, ready to edit further or download as PNG.</p>
+<p>Upload a photo and remove its background automatically. The first photo takes a little longer. After that it is faster. The result appears below, ready to edit further or download as PNG.</p>
 <button id="doBg">Remove background</button>
 <progress id="bgBar" max="100" value="0"></progress>
 <div class="row swatches" id="bgSwatches" hidden>
@@ -581,7 +581,7 @@ async function removeWithModel(file){
   const removeBackground=mod.default||mod.removeBackground;
   if(!removeBackground)throw new Error('model library did not load');
   return await removeBackground(file,{model:'isnet_quint8',output:{format:'image/png',type:'foreground'},
-    progress:(key,current,total)=>{if(total>0){const bar=$b('bgBar');bar.style.display='block';bar.value=Math.round(current/total*100);setMsg('Downloading removal model (first time only)… '+Math.round(current/total*100)+'%');}}});
+    progress:(key,current,total)=>{if(total>0){const bar=$b('bgBar');bar.style.display='block';bar.value=Math.round(current/total*100);setMsg('Getting ready, first time only… '+Math.round(current/total*100)+'%');}}});
 }
 async function removeWithFloodFill(file,tolerance=42){
   const bmp=await createImageBitmap(file);
