@@ -24,4 +24,10 @@ canvas{background:#fff;border-radius:14px;max-width:100%}footer{color:var(--dim)
 <button class="ghost" onclick="navigator.clipboard.writeText(t.value);this.textContent='Copied'">Copy</button>
 <button class="ghost" onclick="t.value='';count()">Clear</button></div><footer>More tools: <a href="/image-tools.html">Image Tools</a> · <a href="/paperwork-packet/">PDF Tools</a> · <a href="/">Portfolio</a></footer></div>
 <script>function count(){let x=t.value;out.textContent=`${(x.match(/\S+/g)||[]).length} words · ${x.length} characters · ${(x.match(/[^.!?]+[.!?]+/g)||[]).length} sentences · ${x?x.split('\n').length:0} lines · ${Math.max(1,Math.round((x.match(/\S+/g)||[]).length/200))} min read`}
-function set(f){t.value=f(t.value);count()}count();</script></body></html>
+function set(f){t.value=f(t.value);count()}count();</script>
+<footer class="legal-footer" style="max-width:900px;margin:40px auto 0;padding:20px 18px 110px;font:14px/1.6 system-ui,sans-serif;color:#666;text-align:center">
+<p><strong>Privacy.</strong> Text you paste here stay on your device and are not uploaded to me. No account is needed. This page does not need an account. I do not use analytics, ads or tracking cookies on this page. The page may load code libraries from a public CDN so the tool can run in your browser.</p>
+<p><strong>Terms of use.</strong> This is a free tool provided as it is. Please check important results yourself and keep a copy of your original files. Only use files and content you have the right to use.</p>
+<p>© 2027 Rajesh Dhakal. All rights reserved. <a href="https://rajeshdhakal.com.np/">rajeshdhakal.com.np</a></p>
+</footer>
+</body></html>
