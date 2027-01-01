@@ -31,7 +31,7 @@ canvas{background:#fff;border-radius:14px;max-width:100%}footer{color:var(--dim)
 <div><label>Background</label><input type="color" id="bg" value="#ffffff" style="height:46px"></div></div>
 <label>Logo in the middle (optional)</label><input type="file" id="logo" accept="image/*">
 <button onclick="make()">Make QR code</button> <button class="ghost" onclick="dl()">Download PNG</button> <button class="ghost" onclick="dlSvg()">Download SVG</button> <button class="ghost" onclick="copyImg()">Copy image</button>
-<p class="msg" id="msg"></p>
+<p class="msg" id="msg">This is a sample QR code for the link above. Type your own text and it updates as you type.</p>
 <div class="qrbox"><canvas id="cv" width="512" height="512"></canvas></div></div>
 <footer>More tools: <a href="/image-tools.html">Image Tools</a> · <a href="/paperwork-packet/">PDF Tools</a> · <a href="/">Portfolio</a></footer></div>
 <script>
@@ -67,7 +67,7 @@ function make(){
   ctx.fillStyle=$('bg').value;ctx.fillRect(0,0,size,size);ctx.fillStyle=$('c').value;
   for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(qr.isDark(r,c))ctx.fillRect((c+margin)*cell,(r+margin)*cell,Math.ceil(cell),Math.ceil(cell));
   if(logoImg){let sz=size*0.2,x=(size-sz)/2,y=(size-sz)/2;ctx.fillStyle=$('bg').value;ctx.beginPath();ctx.roundRect(x-8,y-8,sz+16,sz+16,16);ctx.fill();ctx.drawImage(logoImg,x,y,sz,sz);}
-  $('msg').textContent='';
+  $('msg').textContent='Your QR code is ready below. Download it or copy it.';
  }catch(e){$('msg').textContent='Text is too long for one QR code. Make it shorter.';}
 }
 function dl(){let a=document.createElement('a');a.download='qr-code.png';a.href=$('cv').toDataURL('image/png');a.click();}

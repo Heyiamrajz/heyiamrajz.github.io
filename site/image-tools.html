@@ -50,7 +50,7 @@ input[type=range]{accent-color:var(--red)}label{color:var(--muted);margin-right:
 .panel{border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;display:none;background:var(--surface);box-shadow:var(--shadow)}.panel.on{display:block}.panel p{color:var(--muted);line-height:1.55;margin:8px 0}
 .mono-label{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin:20px 0 6px;font-weight:700}
 #bgEdit{border-top:1px solid var(--line);margin-top:20px;padding-top:4px}
-.stage{position:relative;margin-top:16px;height:min(62vh,560px);min-height:320px;background:var(--surface2);border-radius:16px;overflow:auto;display:flex;border:1px solid var(--line)}
+[hidden]{display:none!important}body:not(.has-photo) .stage,body:not(.has-photo) .zoombar{display:none}#stageHint{margin-top:16px;border:1.5px dashed var(--line);border-radius:16px;padding:22px;text-align:center;color:var(--muted);font-weight:600}body.has-photo #stageHint{display:none}#info:empty{display:none}.stage{position:relative;margin-top:16px;height:min(62vh,560px);min-height:320px;background:var(--surface2);border-radius:16px;overflow:auto;display:flex;border:1px solid var(--line)}
 body.tool-bg .stage,body.has-cutout .stage{background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/24px 24px}
 body.tool-convert #stage,body.tool-convert .zoombar,body.tool-convert #download,body.tool-compress #download{display:none}
 .compare{margin-top:18px}.compare-box{position:relative;max-width:720px;margin:0 auto;max-height:440px;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:repeating-conic-gradient(#cfcfcf 0 25%,#fff 0 50%) 0 0/24px 24px;--pos:50%}
@@ -234,6 +234,7 @@ progress{width:100%;height:10px;display:none;accent-color:var(--red);margin:10px
 </div>
 
 
+<div id="stageHint">Your photo will appear here after you upload one.</div>
 <div class="zoombar"><span style="color:var(--dim);font-weight:600">Zoom:</span><button id="zoomOut" class="ghost" type="button">−</button><span class="zlabel" id="zoomVal">100%</span><button id="zoomIn" class="ghost" type="button">+</button><button id="zoomFit" class="ghost" type="button">Fit</button><input type="range" id="zoomRange" min="25" max="400" value="100" aria-label="Zoom"></div>
 <div class="stage" id="stage"><canvas id="cv" width="800" height="450"></canvas><div id="sel"><span id="selLabel"></span></div><div id="brushCursor"></div></div>
 <div class="row">

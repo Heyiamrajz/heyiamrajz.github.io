@@ -16,7 +16,7 @@ input[type=checkbox]{width:auto}input[type=color]{height:90px;padding:4px}.swatc
 canvas{background:#fff;border-radius:14px;max-width:100%}footer{color:var(--dim);font-size:14px;margin-top:24px}footer a{color:var(--lime)}</style></head><body><div class="wrap">
 <a class="brand" href="/"><img src="https://raw.githubusercontent.com/Heyiamrajz/heyiamrajz.github.io/main/site/logo-color.svg?v=3" alt="" width="34" height="34" style="width:34px;height:34px;border-radius:9px;vertical-align:-9px;margin-right:8px">RAJESH <span>DHAKAL</span></a><h1>Color <em>Picker</em></h1><p class="lead">Pick a colour and copy its HEX, RGB or HSL value. Upload a photo to sample colours from it. Free, no account. Everything runs in your browser.</p>
 <div class="card"><input type="color" id="c" value="#c8f169" oninput="show()">
-<div class="swatch" id="sw"></div><div class="out" id="out"></div>
+<div class="swatch" id="sw"></div><div class="out" id="out">#C8F169</div>
 <button onclick="cp(out.dataset.hex)">Copy HEX</button><button class="ghost" onclick="cp(out.dataset.rgb)">Copy RGB</button><button class="ghost" onclick="cp(out.dataset.hsl)">Copy HSL</button>
 <label style="display:block;margin-top:18px">Sample from a photo</label><input type="file" accept="image/*" onchange="load(this)">
 <canvas id="cv" style="display:none;cursor:crosshair" onclick="pick(event)"></canvas></div><footer>More tools: <a href="/image-tools.html">Image Tools</a> · <a href="/paperwork-packet/">PDF Tools</a> · <a href="/">Portfolio</a></footer></div>
